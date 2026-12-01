@@ -427,8 +427,8 @@ void main() {
       'Reps have dropped three sessions running on your squat and bench.',
     );
     expect(
-      textOf(tester, 'today.neglect.calves').data,
-      'Calves: 9 days since a working set.',
+      textOf(tester, 'today.neglect.9').data,
+      '9 days since a working set: Calves.',
     );
     expect(find.byKey(const ValueKey('today.start')), findsOneWidget);
 
@@ -545,8 +545,8 @@ void main() {
     expect(find.byKey(const ValueKey('volume.chest.detail')), findsNothing);
     expect(find.textContaining('MEV'), findsNothing);
     expect(
-      textOf(tester, 'volume.neglect.calves').data,
-      'Calves has not been trained yet.',
+      textOf(tester, 'volume.neglect.never').data,
+      'Not trained yet: Calves.',
     );
     expect(textOf(tester, 'deload.week').data, 'Mesocycle week 3');
     // Owned muscles come first: chest and calves, then the rest in order.

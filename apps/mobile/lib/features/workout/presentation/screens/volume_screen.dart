@@ -68,6 +68,76 @@ class VolumeScreen extends ConsumerWidget {
 
 /* ------------------------------------------------------------- wording -- */
 
+/// Beta 6.7.1: the muscles left behind, grouped so a list of six reads as
+/// one line: "Not trained yet: Back, Quads and Calves." and "22 days since a
+/// working set: Chest and Shoulders." Never-trained first, then the longest gap.
+List<({String key, String text})> neglectGroups(List<NeglectedMuscle> list) {
+  final byDays = <int?, List<String>>{};
+  for (final n in list) {
+    byDays.putIfAbsent(n.daysSince, () => <String>[]).add(n.muscle.label);
+  }
+  final order = byDays.keys.toList()
+    ..sort((a, b) => a == null ? -1 : (b == null ? 1 : b.compareTo(a)));
+  String names(List<String> l) => l.length == 1
+      ? l.first
+      : '${l.sublist(0, l.length - 1).join(', ')} and ${l.last}';
+  return [
+    for (final d in order)
+      (
+        key: d == null ? 'never' : '$d',
+        text: d == null
+            ? 'Not trained yet: ${names(byDays[d]!)}.'
+            : '$d days since a working set: ${names(byDays[d]!)}.',
+      ),
+  ];
+}
+
+/// The grouped lines, quiet: a small amber mark and ordinary grey words.
+class NeglectNote extends StatelessWidget {
+  const NeglectNote({
+    required this.neglected,
+    required this.keyPrefix,
+    super.key,
+  });
+
+  final List<NeglectedMuscle> neglected;
+  final String keyPrefix;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final g in neglectGroups(neglected))
+          Padding(
+            padding: const EdgeInsets.only(top: FitSpacing.xs),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, right: FitSpacing.xs),
+                  child: Icon(
+                    Icons.error_outline,
+                    size: 16,
+                    color: FitColors.amber,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    g.text,
+                    key: ValueKey('$keyPrefix.neglect.${g.key}'),
+                    style: t.bodyMedium?.copyWith(color: FitColors.ink60),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// Plain words for the engine's status (the status itself is the server's).
 class VolumeWording {
   const VolumeWording._();
@@ -280,18 +350,7 @@ class _VolumeBodyState extends State<_VolumeBody> {
               const VolumeLegend(),
               const SizedBox(height: FitSpacing.md),
               DeloadPanel(deload: v.deload, mesocycleWeek: v.mesocycleWeek),
-              for (final n in v.neglected)
-                Padding(
-                  padding: const EdgeInsets.only(top: FitSpacing.xs),
-                  child: Text(
-                    n.daysSince == null
-                        ? '${n.muscle.label} has not been trained yet.'
-                        : '${n.muscle.label}: ${n.daysSince} days since a working set.',
-                    key: ValueKey('volume.neglect.${n.muscle.wire}'),
-                    style:
-                        textTheme.bodyMedium?.copyWith(color: FitColors.amber),
-                  ),
-                ),
+              NeglectNote(neglected: v.neglected, keyPrefix: 'volume'),
             ],
           ),
         ),

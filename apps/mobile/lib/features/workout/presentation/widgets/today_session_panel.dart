@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/router.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../shared/widgets/hairline_section.dart';
+import '../screens/volume_screen.dart';
 import '../../domain/entities/workout.dart';
 import '../controllers/workout_providers.dart';
 import 'deload_panel.dart';
@@ -171,17 +172,7 @@ class TodaySessionPanel extends ConsumerWidget {
       if (t != null && t.programId != null) ...<Widget>[
         const SizedBox(height: FitSpacing.md),
         DeloadPanel(deload: t.deload, mesocycleWeek: t.mesocycleWeek),
-        for (final n in t.neglected)
-          Padding(
-            padding: const EdgeInsets.only(top: FitSpacing.xs),
-            child: Text(
-              n.daysSince == null
-                  ? '${n.muscle.label} has not been trained yet.'
-                  : '${n.muscle.label}: ${n.daysSince} days since a working set.',
-              key: ValueKey('today.neglect.${n.muscle.wire}'),
-              style: textTheme.bodyMedium?.copyWith(color: FitColors.amber),
-            ),
-          ),
+        NeglectNote(neglected: t.neglected, keyPrefix: 'today'),
         const SizedBox(height: FitSpacing.sm),
         OutlinedButton(
           key: const ValueKey('today.volume'),
