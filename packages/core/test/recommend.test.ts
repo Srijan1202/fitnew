@@ -19,7 +19,7 @@ describe('TODAY decision engine', () => {
     const protein = buildActions(BASE).find((a) => a.kind === 'eat-protein');
     expect(protein).toBeDefined();
     expect(protein?.headline).toBe('108–120 g protein to go'); // 150 − 42 … 150 − 30
-    expect(protein?.detail).toContain('1580–1750 kcal'); // 2400 − 820 … 2400 − 650
+    expect(protein?.detail).toContain('1,580–1,750 kcal'); // 2400 − 820 … 2400 − 650
   });
 
   it('puts a deload above everything else', () => {

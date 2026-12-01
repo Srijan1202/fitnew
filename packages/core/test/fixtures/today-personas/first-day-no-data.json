@@ -69,10 +69,10 @@
           }
         },
         "headline": "110 g protein to go",
-        "detail": "Protein logged today is under three quarters of your 110 g target. Make breakfast count — about 2200 kcal are left.",
+        "detail": "No protein logged yet today; your target is 110 g. Make breakfast count — about 2,200 kcal are left.",
         "engineVersion": "today-3",
         "rank": 1,
-        "contentHash": "daed8dba792394b3d4e956ab8203e8d4b94c6bc74273c4c6cc62d031bbfcd70d"
+        "contentHash": "363fb308b45b099f17de858e8daf0fe301ed4a1e78d60a3f0241620896ee8340"
       },
       {
         "kind": "rest-day",

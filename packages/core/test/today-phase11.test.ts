@@ -203,6 +203,15 @@ describe('reason codes and structured values', () => {
     expect(find(EVERYTHING, 'log-weight')?.detail).toBe('Last reading 5 days ago. The trend needs regular readings; single numbers do not matter.');
   });
 
+  it('beta 6.7.1: protein at zero says so, kcal carry a comma, plural muscles take "are"', () => {
+    const none = wordReason({ code: 'protein-behind', values: { slot: 'dinner', proteinTarget: 109, proteinLow: 0, proteinHigh: 0, kcalLeftLow: 2893, kcalLeftHigh: 2893 } } as never);
+    expect(none.detail).toBe('No protein logged yet today; your target is 109 g. Make dinner count — about 2,893 kcal are left.');
+    const some = wordReason({ code: 'protein-behind', values: { slot: 'lunch', proteinTarget: 150, proteinLow: 30, proteinHigh: 42, kcalLeftLow: 1580, kcalLeftHigh: 1750 } } as never);
+    expect(some.detail).toBe('Protein logged today is under three quarters of your 150 g target. Make lunch count — about 1,580–1,750 kcal are left.');
+    expect(wordReason({ code: 'muscle-untrained', values: { muscle: 'quads', daysSince: 3 } } as never).headline).toBe('Quads are behind');
+    expect(wordReason({ code: 'muscle-untrained', values: { muscle: 'chest', daysSince: 3 } } as never).headline).toBe('Chest is behind');
+  });
+
   it('every reason code has words', () => {
     const samples = {
       'deload-offered': { trigger: 'mrv' },

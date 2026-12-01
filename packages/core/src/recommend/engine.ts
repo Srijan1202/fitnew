@@ -274,6 +274,11 @@ export function todayClock(instant: Date, timeZone: string): { localDate: string
 const r1 = (v: number): number => Math.round(v * 10) / 10;
 const num = (v: number): string => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const range = (lo: number, hi: number): string => (lo === hi ? num(lo) : `${num(lo)}–${num(hi)}`);
+/** Beta 6.7.1: kcal with a thousands comma, as the app writes them ("2,893"). */
+const kcal = (v: number): string => Math.round(v).toLocaleString('en-US');
+const kcalRange = (lo: number, hi: number): string => (Math.round(lo) === Math.round(hi) ? kcal(lo) : `${kcal(lo)}–${kcal(hi)}`);
+/** Beta 6.7.1: "Quads are behind", "Chest is behind". */
+const isAre = (name: string): string => (name.endsWith('s') ? 'are' : 'is');
 const title = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 const label = (s: string): string => s.replace(/-/g, ' ');
 const list = (xs: readonly string[]): string =>
@@ -344,7 +349,9 @@ export function wordReason(reason: ActionReason): { headline: string; detail: st
       const leftHigh = Math.max(0, r1(target - n('proteinLow')));
       return {
         headline: `${range(leftLow, leftHigh)} g protein to go`,
-        detail: `Protein logged today is under three quarters of your ${num(target)} g target. Make ${s('slot')} count — about ${range(n('kcalLeftLow'), n('kcalLeftHigh'))} kcal are left.`,
+        detail:
+          (n('proteinHigh') <= 0 ? `No protein logged yet today; your target is ${num(target)} g.` : `Protein logged today is under three quarters of your ${num(target)} g target.`) +
+          ` Make ${s('slot')} count — about ${kcalRange(n('kcalLeftLow'), n('kcalLeftHigh'))} kcal are left.`,
       };
     }
     case 'meal-remaining':
@@ -362,7 +369,7 @@ export function wordReason(reason: ActionReason): { headline: string; detail: st
       };
     case 'muscle-untrained':
       return {
-        headline: `${title(label(s('muscle')))} is behind`,
+        headline: `${title(label(s('muscle')))} ${isAre(label(s('muscle')))} behind`,
         detail:
           v['daysSince'] === null
             ? `No working set for ${label(s('muscle'))} yet this block.`

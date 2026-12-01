@@ -115,10 +115,10 @@
           }
         },
         "headline": "160 g protein to go",
-        "detail": "Protein logged today is under three quarters of your 160 g target. Make breakfast count — about 3000 kcal are left.",
+        "detail": "No protein logged yet today; your target is 160 g. Make breakfast count — about 3,000 kcal are left.",
         "engineVersion": "today-3",
         "rank": 3,
-        "contentHash": "9136f76c98b3ebb01b5959966e9270885e5f97717edc1be89029001010ad7ef3"
+        "contentHash": "1ecf8e4a6948eab414fbfc5a7b9e02510c350e0906f9a97732ddd387c714d6c5"
       },
       {
         "kind": "muscle-neglected",
@@ -133,11 +133,11 @@
             "daysSince": 7
           }
         },
-        "headline": "Hamstrings is behind",
+        "headline": "Hamstrings are behind",
         "detail": "No working set for hamstrings in 7 days.",
         "engineVersion": "today-3",
         "rank": 4,
-        "contentHash": "9ee2897acc729865fb02ee270b9784d23dc6919e6563930d3032f33a7b4fd6a7"
+        "contentHash": "bf5515b69aed4a33580f27fafe1ac0135fc4db38b448487823c5653e39b6714b"
       }
     ]
   }
