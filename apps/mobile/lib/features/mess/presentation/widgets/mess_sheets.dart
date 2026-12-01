@@ -485,7 +485,7 @@ class _MessPicker extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text(m.messLabel),
                       trailing: m.code == currentCode
-                          ? Icon(Icons.check, color: FitColors.pine)
+                          ? Icon(Icons.check, color: FitColors.accent)
                           : null,
                       onTap: () => Navigator.of(context).pop(MessChoice(m)),
                     ),

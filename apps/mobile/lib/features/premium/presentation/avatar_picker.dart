@@ -196,11 +196,12 @@ class _Choice extends StatelessWidget {
                       top: -2,
                       child: CircleAvatar(
                         radius: 10,
-                        backgroundColor: FitColors.pine,
-                        child: const Icon(
+                        // Beta 6.7.1: a choice is marked in the accent.
+                        backgroundColor: FitColors.accent,
+                        child: Icon(
                           Icons.check,
                           size: 12,
-                          color: Colors.white,
+                          color: FitColors.onAccent,
                         ),
                       ),
                     ),
