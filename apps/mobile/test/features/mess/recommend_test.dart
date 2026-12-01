@@ -535,6 +535,8 @@ void main() {
       );
       await tester.pumpWidget(harness());
       await settle(tester);
+      // The day's menu here is published, so the section says it itself.
+      expect(find.byKey(const ValueKey('mess.inferred')), findsNothing);
       expect(find.byKey(const ValueKey('rec.inferred')), findsOneWidget);
       expect(find.byKey(const ValueKey('rec.alreadyLogged')), findsOneWidget);
     });

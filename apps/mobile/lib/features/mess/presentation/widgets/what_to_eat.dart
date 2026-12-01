@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/mess_repository.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/routing/router.dart';
 import '../../../../core/theme/tokens.dart';
@@ -204,6 +205,14 @@ class _WhatToEatSectionState extends ConsumerState<WhatToEatSection>
     );
   }
 
+  /// Whether the mess screen's own "Inferred menu" box is up for this day.
+  bool _inferredBoxShown() {
+    final m = ref
+        .watch(messMenuProvider((date: widget.date, code: widget.code)))
+        .value;
+    return m is MenuLoaded && m.menu.resolution is InferredMenu;
+  }
+
   List<Widget> _body(BuildContext context, MessRecommendation rec) {
     final textTheme = Theme.of(context).textTheme;
     final safety = _SafetyLine(rec: rec);
@@ -307,7 +316,9 @@ class _WhatToEatSectionState extends ConsumerState<WhatToEatSection>
         return [
           ...logged,
           safety,
-          if (rec.basis == 'inferred')
+          // Beta 6.7.1: said once — not again when the screen's "Inferred
+          // menu" box is already showing above.
+          if (rec.basis == 'inferred' && !_inferredBoxShown())
             _Note(
               key: const ValueKey('rec.inferred'),
               text:
