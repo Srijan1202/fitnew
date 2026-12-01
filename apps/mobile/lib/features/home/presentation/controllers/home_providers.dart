@@ -61,7 +61,15 @@ final weekContextProvider = Provider<WeekContext>((ref) {
       if (local != null && !local.isBefore(monday)) done++;
     }
   }
-  final planned = program?.days.where((d) => !d.isRest).length ?? 0;
+  var planned = program?.days.where((d) => !d.isRest).length ?? 0;
+  // Beta 6.7.1: the streak ring's numbers when the server has sent them, so
+  // the ring and This week agree (a rolling cycle has 5 training days in some
+  // calendar weeks and 6 in others; the programme's day count is the cycle's).
+  final week = ref.watch(streakProvider).value;
+  if (week?.weekPlanned != null && week?.weekDone != null) {
+    planned = week!.weekPlanned!;
+    done = week.weekDone!;
+  }
 
   int? movement;
   if (health != null && health.weekSteps.any((v) => v != null)) {

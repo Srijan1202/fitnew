@@ -843,6 +843,18 @@ void main() {
         'Best so far: 20 days.',
       );
       expect(textOf(tester, 'home.ring.count').data, '2/4');
+      // Beta 6.7.1: This week shows the same count as the ring.
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('home.week.training')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(textOf(tester, 'home.week.training').data, '2 / 4');
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('home.ring')),
+        -300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.byKey(const ValueKey('home.ring')));
       await tester.pumpAndSettle();
       expect(find.text('PLAN'), findsOneWidget);
