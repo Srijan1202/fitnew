@@ -323,6 +323,8 @@ void main() {
     today.plan = plan([eat]);
     await tester.pumpWidget(app());
     await settle(tester);
+    // Beta 6.7.1: on glass the card is a block like the others, not an outline.
+    expect(key('home.suggestion.eat-protein.block'), findsOneWidget);
     await tester.tap(key('home.suggestion.eat-protein.open'));
     await settle(tester);
     expect(key('today.why'), findsOneWidget);

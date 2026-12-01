@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/tokens.dart';
+import '../../../../shared/widgets/fit_glass.dart';
 import '../../../today/domain/today.dart';
 import '../../../today/presentation/today_words.dart';
 import '../../domain/home_suggestion_engine.dart';
@@ -283,10 +284,12 @@ class _Card extends StatelessWidget {
         ],
       ),
     );
-    return Material(
+    final card = Material(
       color: Colors.transparent,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: FitColors.rule),
+        // Beta 6.7.1: on glass the card is a block like every other one (it
+        // was a bare outline, flat in the light themes); Paper keeps the rule.
+        side: fitGlass ? BorderSide.none : BorderSide(color: FitColors.rule),
         borderRadius: BorderRadius.all(FitRadius.medium),
       ),
       clipBehavior: Clip.antiAlias,
@@ -297,6 +300,12 @@ class _Card extends StatelessWidget {
               onTap: onOpen,
               child: body,
             ),
+    );
+    if (!fitGlass) return card;
+    return DecoratedBox(
+      key: ValueKey('home.suggestion.${s.id}.block'),
+      decoration: FitBlock.decoration(radius: FitRadius.medium),
+      child: card,
     );
   }
 }
