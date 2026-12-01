@@ -535,13 +535,10 @@ Future<void> _signOut(BuildContext context, WidgetRef ref) async {
 }
 
 // A getter: built on each read, so it follows the palette.
+// Beta 6.7.1 (UI rules): the app's own outlined style (accent words, quiet
+// border), only taller; it was ink on a bright ink border, unlike any other.
 ButtonStyle get _outlined => OutlinedButton.styleFrom(
-      foregroundColor: FitColors.ink,
-      side: BorderSide(color: FitColors.ink),
       minimumSize: const Size(88, 48),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(FitRadius.small),
-      ),
     );
 
 /// What FITOS knows about you, as small tiles — the trend weight first

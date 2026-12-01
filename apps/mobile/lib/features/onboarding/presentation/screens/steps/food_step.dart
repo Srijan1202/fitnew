@@ -203,14 +203,7 @@ class AllergyRow extends StatelessWidget {
                     label: Text(s.label),
                     selected: s == severity,
                     onSelected: enabled ? (_) => onSeverity(s) : null,
-                    selectedColor: FitColors.ink,
-                    labelStyle: textTheme.bodyMedium?.copyWith(
-                      color: s == severity ? FitColors.paper : FitColors.ink,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(FitRadius.small),
-                      side: BorderSide(color: FitColors.ink),
-                    ),
+                    // Beta 6.7.1: the app's chip (accent when chosen).
                     showCheckmark: false,
                   ),
               ],

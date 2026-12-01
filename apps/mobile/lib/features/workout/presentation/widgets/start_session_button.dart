@@ -102,10 +102,6 @@ class StartSessionButton extends ConsumerWidget {
       return OutlinedButton(
         key: const ValueKey('day.startEmpty'),
         onPressed: onStart,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: FitColors.ink,
-          side: BorderSide(color: FitColors.ink),
-        ),
         child: const Text('Start empty session'),
       );
     }

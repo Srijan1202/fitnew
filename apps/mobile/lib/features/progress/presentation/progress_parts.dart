@@ -4,9 +4,9 @@ part of 'progress_screen.dart';
 
 /// §6.2: corners of 2 px and an ink outline for this page's secondary buttons.
 // A getter: built on each read, so it follows the palette.
+// Beta 6.7.1 (UI rules): the app's outlined colours (accent words, quiet
+// border); only the shape and height are this page's.
 ButtonStyle get _squareOutline => OutlinedButton.styleFrom(
-      foregroundColor: FitColors.ink,
-      side: BorderSide(color: FitColors.ink),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(FitRadius.small),
       ),
