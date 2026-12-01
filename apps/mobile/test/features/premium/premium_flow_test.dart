@@ -358,12 +358,18 @@ void main() {
       expect(find.byKey(const ValueKey('premium.sheet')), findsNothing);
       expect(FitPalette.current.id, 'fitos-light');
       // A button style built once kept FITOS Dark's white: invisible on light.
+      // Beta 6.7.1: the button sets no colour of its own; the theme's accent,
+      // rebuilt for the palette, colours it.
       final changeGoal = tester.widget<OutlinedButton>(
         find.byKey(const ValueKey('profile.changeGoal')),
       );
+      expect(changeGoal.style?.foregroundColor, isNull);
       expect(
-        changeGoal.style?.foregroundColor?.resolve(<WidgetState>{}),
-        FitPalette.fitosLight.ink,
+        Theme.of(tester
+                .element(find.byKey(const ValueKey('profile.changeGoal'))))
+            .colorScheme
+            .primary,
+        FitPalette.fitosLight.accent,
       );
       // The type follows the palette (it once kept the first palette's ink).
       expect(
