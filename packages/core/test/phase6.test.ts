@@ -237,6 +237,15 @@ describe('progression: bodyweight lifts progress by reps (owner 12.5); the six b
     expect(r.reason).toMatch(/Add a set|load it/);
   });
 
+  it('beta 6.7.1: a barbell lift logged without a weight asks for the weight, never "bodyweight, add reps"', () => {
+    const r = recommendProgression({ history: [bw('2026-09-14', [12, 12, 12])], target: { ...target, bodyweightPossible: false } });
+    expect(r.action).toBe('establish-baseline');
+    expect(r.weightKg).toBeNull();
+    expect(r.repTarget).toBe('8–15');
+    expect(r.reason).toMatch(/no weight logged/);
+    expect(recommendProgression({ history: [bw('2026-09-14', [10, 9, 8])], target: { ...target, bodyweightPossible: true } }).action).toBe('add-reps');
+  });
+
   it('a loaded lift still takes the loaded branches (regression guard)', () => {
     const loaded: SessionLog = { date: '2026-09-14', sets: [{ weightKg: 60, reps: 15, rir: 1 }, { weightKg: 60, reps: 15, rir: 1 }, { weightKg: 60, reps: 15, rir: 1 }] };
     expect(recommendProgression({ history: [loaded], target }).action).toBe('increase-load');

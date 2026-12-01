@@ -30,6 +30,13 @@ export interface ExerciseTarget {
   readonly sets: number;
   /** Smallest plate jump available. Upper body typically 2.5 kg, lower 5 kg. */
   readonly incrementKg: number;
+  /**
+   * Beta 6.7.1: whether the lift can be done with no load (bodyweight, a bar
+   * to hang from, a band). False for a bar, dumbbells, a machine or cables:
+   * sets logged there without a weight are a missing weight, not a
+   * bodyweight lift. Left out: treated as possible (the ad-hoc fallback).
+   */
+  readonly bodyweightPossible?: boolean;
 }
 
 export type ProgressionAction =
@@ -121,7 +128,7 @@ export function recommendProgression(input: ProgressionInput): ProgressionRecomm
     // set unloaded, reps recorded — progresses by reps, never by a load it
     // does not have. Beyond the top of the range the honest next step is a
     // set or a load, which the user decides.
-    const bodyweight = last.sets.length > 0 && last.sets.every((s) => s.weightKg <= 0 && s.reps > 0);
+    const bodyweight = target.bodyweightPossible !== false && last.sets.length > 0 && last.sets.every((s) => s.weightKg <= 0 && s.reps > 0);
     if (bodyweight) {
       const bestReps = Math.max(...last.sets.map((s) => s.reps));
       const allAtTop = last.sets.length >= target.sets && last.sets.every((s) => s.reps >= target.repMax);
@@ -148,7 +155,7 @@ export function recommendProgression(input: ProgressionInput): ProgressionRecomm
       weightKg: null,
       repTarget,
       targetRir: target.targetRir,
-      reason: 'Last session had no recorded working weight, so there is nothing to progress from.',
+      reason: 'Last time had no weight logged, so there is nothing to progress from. Log the weight you use today.',
     };
   }
 

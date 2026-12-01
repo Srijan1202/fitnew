@@ -34,6 +34,9 @@ export function localDate(at: Date, timeZone: string): string {
 
 export const VOLUME_WEEKS = 4;
 
+/** Beta 6.7.1: equipment that needs no added load, so a set without kg is a real bodyweight set. */
+const NO_LOAD: ReadonlySet<string> = new Set(['bodyweight', 'pull-up-bar', 'resistance-band']);
+
 export interface DeloadWindow {
   readonly startedAt: Date;
   readonly endsAt: Date;
@@ -69,7 +72,15 @@ export class ProgressionAssembler {
   static recommendation(history: SessionLog[], x: PlannedExerciseJoined): ProgressionRecommendation {
     const rec = recommendProgression({
       history,
-      target: { repMin: x.repMin, repMax: x.repMax, targetRir: x.targetRir, sets: x.setCount, incrementKg: Number(x.incrementKg) },
+      target: {
+        repMin: x.repMin,
+        repMax: x.repMax,
+        targetRir: x.targetRir,
+        sets: x.setCount,
+        incrementKg: Number(x.incrementKg),
+        // Beta 6.7.1: an unloaded set is a bodyweight set only when the lift can be one.
+        bodyweightPossible: x.equipment.every((e) => NO_LOAD.has(e)),
+      },
     });
     return { ...rec, basis: history.length > 0 ? 'calculated' : 'logged', sessionsConsidered: history.length };
   }

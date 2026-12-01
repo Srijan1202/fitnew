@@ -385,7 +385,7 @@ describeIfDb('/v1/training progression, volume and deload (real Postgres, real s
     expect((await app.inject({ method: 'GET', url: `/v1/training/exercises/${x.exerciseId}/history`, headers: { 'x-forwarded-for': '203.0.113.2' } })).statusCode).toBe(401);
   });
 
-  it('abandoned sessions and deleted sets never feed a recommendation; bodyweight lifts progress by reps', async () => {
+  it('abandoned sessions and deleted sets never feed a recommendation; a loaded lift logged without a weight asks for it', async () => {
     const { token, day } = await withProgram();
     // An abandoned session with a huge load.
     const s: WorkoutSession = (await app.inject({ method: 'POST', url: '/v1/training/sessions', headers: auth(token), payload: { clientSessionId: randomUUID(), programDayId: day.id, startedAt: daysAgo(5).toISOString() } })).json();
@@ -395,12 +395,15 @@ describeIfDb('/v1/training progression, volume and deload (real Postgres, real s
     let t: TodayResponse = (await today(token, day.dayOfWeek)).json();
     expect(t.exercises[0]!.recommendation!.action).toBe('establish-baseline');
     expect(t.exercises[0]!.priorBest.weightKg).toBeNull();
-    // Bodyweight: unloaded working sets → reps-only progression, never baseline forever.
+    // Beta 6.7.1: the day's first lift needs a load, so sets without kg are a
+    // missing weight, never "bodyweight, add reps" (core phase6 covers real
+    // bodyweight lifts progressing by reps).
+    expect(t.exercises[0]!.equipment.some((e) => !['bodyweight', 'pull-up-bar', 'resistance-band'].includes(e))).toBe(true);
     await session(token, day, daysAgo(2), [{ index: 0, weight: null, reps: 8, rir: 2 }]);
     t = (await today(token, day.dayOfWeek)).json();
-    expect(t.exercises[0]!.recommendation!.action).toBe('add-reps');
+    expect(t.exercises[0]!.recommendation!.action).toBe('establish-baseline');
     expect(t.exercises[0]!.recommendation!.weightKg).toBeNull();
-    expect(t.exercises[0]!.recommendation!.reason).toContain('Bodyweight');
+    expect(t.exercises[0]!.recommendation!.reason).toContain('no weight logged');
   });
 
   it('the new routes are default-deny', async () => {
