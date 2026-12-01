@@ -142,7 +142,8 @@ class ProfileScreen extends ConsumerWidget {
                       if (ref.watch(featureOnProvider(AppFeature.community)))
                         FitRow(
                           key: const ValueKey('profile.community'),
-                          icon: Icons.emoji_events_outlined,
+                          // Beta 6.7.1: people, not the rewards' trophy.
+                          icon: Icons.people_outline,
                           title: 'Community',
                           value: switch (ref.watch(communityMeProvider).value) {
                             CommunityMe(profile: final p?) => '@${p.handle}',

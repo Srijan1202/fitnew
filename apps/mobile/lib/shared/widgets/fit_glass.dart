@@ -371,6 +371,13 @@ class FitRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final colour =
         destructive ? FitColors.oxide : (tint ?? FitPalette.current.glow);
+    final titleText = Text(
+      title,
+      style: textTheme.bodyLarge?.copyWith(
+        color: destructive ? FitColors.oxide : FitColors.ink,
+        fontWeight: FontWeight.w500,
+      ),
+    );
     return InkWell(
       onTap: onTap,
       child: ConstrainedBox(
@@ -401,30 +408,32 @@ class FitRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
+              // Beta 6.7.1 (UI rules): the value fills the row up to the
+              // chevron, right-aligned, so every chevron and every value ends
+              // on the same line (it sat wherever half the row began).
               Expanded(
-                child: Text(
-                  title,
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: destructive ? FitColors.oxide : FitColors.ink,
-                    fontWeight: FontWeight.w500,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Flexible(child: titleText),
+                    if (value != null)
+                      Flexible(
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: FitSpacing.sm),
+                          child: Text(
+                            value!,
+                            key: valueKey,
+                            textAlign: TextAlign.end,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodyMedium
+                                ?.copyWith(color: FitColors.ink60),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              if (value != null)
-                Flexible(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: FitSpacing.sm),
-                    child: Text(
-                      value!,
-                      key: valueKey,
-                      textAlign: TextAlign.end,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodyMedium
-                          ?.copyWith(color: FitColors.ink60),
-                    ),
-                  ),
-                ),
               if (trailing != null)
                 trailing!
               else if (onTap != null && !destructive)
@@ -435,7 +444,11 @@ class FitRow extends StatelessWidget {
                     size: 20,
                     color: FitColors.ink35,
                   ),
-                ),
+                )
+              else if (value != null)
+                // No chevron (a row only to read): keep its room, so the value
+                // lines up with the rows above and below.
+                const SizedBox(width: 24),
             ],
           ),
         ),
