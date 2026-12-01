@@ -161,105 +161,117 @@ class _JoinState extends ConsumerState<JoinCommunityView> {
     return Column(
       children: [
         Expanded(
-          child: ListView(
-            key: const ValueKey('community.join'),
-            padding: const EdgeInsets.fromLTRB(
-              FitSpacing.screen,
-              FitSpacing.screen,
-              FitSpacing.screen,
-              FitSpacing.md,
-            ),
-            children: [
-              Text('TRAIN TOGETHER', style: t.labelSmall),
-              const SizedBox(height: FitSpacing.xs),
-              Text(
-                'Friends, clubs and the world board',
-                style: t.displaySmall,
+          // Beta 6.7.1: the list fades out above the pinned button instead
+          // of being cut off mid-row.
+          child: ShaderMask(
+            key: const ValueKey('community.join.fade'),
+            blendMode: BlendMode.dstIn,
+            shaderCallback: (r) => LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: const [Colors.white, Colors.white, Colors.transparent],
+              stops: [0, 1 - (32 / r.height).clamp(0.0, 1.0), 1],
+            ).createShader(r),
+            child: ListView(
+              key: const ValueKey('community.join'),
+              padding: const EdgeInsets.fromLTRB(
+                FitSpacing.screen,
+                FitSpacing.screen,
+                FitSpacing.screen,
+                FitSpacing.md,
               ),
-              const SizedBox(height: FitSpacing.md),
-              block('What others see', [
-                line(
-                  Icons.person_outline,
-                  'Your handle, your profile picture and your country. Never your name or email.',
+              children: [
+                Text('TRAIN TOGETHER', style: t.labelSmall),
+                const SizedBox(height: FitSpacing.xs),
+                Text(
+                  'Friends, clubs and the world board',
+                  style: t.displaySmall,
                 ),
-                line(
-                  Icons.fitness_center,
-                  'Gym sessions and run distance this week, and your streak.',
-                ),
-              ]),
-              block('Never shared', [
-                line(
-                  Icons.lock_outline,
-                  'Weights, food, body measurements, photos, readiness, sleep, heart rate and run routes.',
-                ),
-              ]),
-              block('Yours to control', [
-                line(
-                  Icons.public,
-                  'The world board is a separate choice, off unless you turn it on.',
-                ),
-                line(
-                  Icons.logout,
-                  'Leave any time: you are off every board and friends list at once.',
-                ),
-              ]),
-              const SizedBox(height: FitSpacing.md),
-              TextField(
-                key: const ValueKey('community.join.handle'),
-                controller: _handle,
-                maxLength: 21,
-                autocorrect: false,
-                enableSuggestions: false,
-                textInputAction: TextInputAction.done,
-                decoration: InputDecoration(
-                  labelText: 'Your handle',
-                  prefixText: '@',
-                  helperText:
-                      '3–20 letters, numbers or _. Others find you by it.',
-                  errorText: _error,
-                  counterText: '',
-                ),
-              ),
-              const SizedBox(height: FitSpacing.md),
-              FitGroup(
-                children: [
-                  FitRow(
-                    key: const ValueKey('community.join.country'),
-                    icon: Icons.flag_outlined,
-                    title: 'Country',
-                    value: _country == null
-                        ? 'Not shown'
-                        : '${flagOf(_country)} ${kCountries[_country]}',
-                    onTap: () async {
-                      final c = await pickCountry(context, current: _country);
-                      if (c != null) {
-                        setState(() => _country = c.isEmpty ? null : c);
-                      }
-                    },
+                const SizedBox(height: FitSpacing.md),
+                block('What others see', [
+                  line(
+                    Icons.person_outline,
+                    'Your handle, your profile picture and your country. Never your name or email.',
                   ),
-                  FitRow(
-                    key: const ValueKey('community.join.world'),
-                    icon: Icons.public,
-                    title: 'Show me on the world board',
-                    trailing: Switch(
-                      key: const ValueKey('community.join.worldSwitch'),
-                      value: _onWorld,
-                      onChanged: (v) => setState(() => _onWorld = v),
+                  line(
+                    Icons.fitness_center,
+                    'Gym sessions and run distance this week, and your streak.',
+                  ),
+                ]),
+                block('Never shared', [
+                  line(
+                    Icons.lock_outline,
+                    'Weights, food, body measurements, photos, readiness, sleep, heart rate and run routes.',
+                  ),
+                ]),
+                block('Yours to control', [
+                  line(
+                    Icons.public,
+                    'The world board is a separate choice, off unless you turn it on.',
+                  ),
+                  line(
+                    Icons.logout,
+                    'Leave any time: you are off every board and friends list at once.',
+                  ),
+                ]),
+                const SizedBox(height: FitSpacing.md),
+                TextField(
+                  key: const ValueKey('community.join.handle'),
+                  controller: _handle,
+                  maxLength: 21,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.done,
+                  decoration: InputDecoration(
+                    labelText: 'Your handle',
+                    prefixText: '@',
+                    helperText:
+                        '3–20 letters, numbers or _. Others find you by it.',
+                    errorText: _error,
+                    counterText: '',
+                  ),
+                ),
+                const SizedBox(height: FitSpacing.md),
+                FitGroup(
+                  children: [
+                    FitRow(
+                      key: const ValueKey('community.join.country'),
+                      icon: Icons.flag_outlined,
+                      title: 'Country',
+                      value: _country == null
+                          ? 'Not shown'
+                          : '${flagOf(_country)} ${kCountries[_country]}',
+                      onTap: () async {
+                        final c = await pickCountry(context, current: _country);
+                        if (c != null) {
+                          setState(() => _country = c.isEmpty ? null : c);
+                        }
+                      },
                     ),
-                    onTap: () => setState(() => _onWorld = !_onWorld),
-                  ),
-                ],
-              ),
-              const SizedBox(height: FitSpacing.md),
-              // Beta 6.5 (K0, owner 2026-11-22): sharing is on from joining.
-              Text(
-                'Your friends and your clubs will see the sessions you finish, '
-                'your runs, records and streak milestones. Turn any of them '
-                'off in Community settings.',
-                key: const ValueKey('community.join.sharing'),
-                style: t.bodyMedium,
-              ),
-            ],
+                    FitRow(
+                      key: const ValueKey('community.join.world'),
+                      icon: Icons.public,
+                      title: 'Show me on the world board',
+                      trailing: Switch(
+                        key: const ValueKey('community.join.worldSwitch'),
+                        value: _onWorld,
+                        onChanged: (v) => setState(() => _onWorld = v),
+                      ),
+                      onTap: () => setState(() => _onWorld = !_onWorld),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: FitSpacing.md),
+                // Beta 6.5 (K0, owner 2026-11-22): sharing is on from joining.
+                Text(
+                  'Your friends and your clubs will see the sessions you finish, '
+                  'your runs, records and streak milestones. Turn any of them '
+                  'off in Community settings.',
+                  key: const ValueKey('community.join.sharing'),
+                  style: t.bodyMedium,
+                ),
+              ],
+            ),
           ),
         ),
         Padding(
