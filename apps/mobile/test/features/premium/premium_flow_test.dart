@@ -364,11 +364,11 @@ void main() {
         find.byKey(const ValueKey('profile.changeGoal')),
       );
       expect(changeGoal.style?.foregroundColor, isNull);
+      final goalButton = tester.element(
+        find.byKey(const ValueKey('profile.changeGoal')),
+      );
       expect(
-        Theme.of(tester
-                .element(find.byKey(const ValueKey('profile.changeGoal'))))
-            .colorScheme
-            .primary,
+        Theme.of(goalButton).colorScheme.primary,
         FitPalette.fitosLight.accent,
       );
       // The type follows the palette (it once kept the first palette's ink).
