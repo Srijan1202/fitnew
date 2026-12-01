@@ -149,7 +149,7 @@ class _AiProgrammeScreenState extends ConsumerState<AiProgrammeScreen> {
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('BUILD WITH FITOS AI', style: textTheme.labelSmall),
+        title: const Text('Build with FITOS AI'),
       ),
       body: FitBackdrop(
         child: SafeArea(

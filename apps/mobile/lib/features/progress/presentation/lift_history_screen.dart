@@ -35,13 +35,12 @@ class LiftHistoryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final textTheme = Theme.of(context).textTheme;
     final async = ref.watch(liftHistoryProvider(exerciseId));
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('LIFT HISTORY', style: textTheme.labelSmall),
+        title: const Text('Lift history'),
       ),
       body: FitBackdrop(
         child: SafeArea(

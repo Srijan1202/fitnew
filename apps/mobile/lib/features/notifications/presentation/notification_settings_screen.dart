@@ -131,7 +131,7 @@ class _NotificationSettingsScreenState
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('NOTIFICATIONS', style: textTheme.labelSmall),
+        title: const Text('Notifications'),
       ),
       body: FitBackdrop(
         child: SafeArea(

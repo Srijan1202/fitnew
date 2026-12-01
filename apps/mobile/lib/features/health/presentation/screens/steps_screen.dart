@@ -61,7 +61,7 @@ class _StepsScreenState extends ConsumerState<StepsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('STEPS', style: textTheme.labelSmall),
+        title: const Text('Steps'),
         centerTitle: false,
       ),
       body: FitBackdrop(

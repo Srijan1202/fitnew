@@ -104,14 +104,13 @@ class _MessWeekScreenState extends ConsumerState<MessWeekScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final locked = ref.watch(isPremiumProvider) == false;
     final async = locked ? null : ref.watch(messWeekProvider);
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('MESS · THIS WEEK', style: textTheme.labelSmall),
+        title: const Text('Mess this week'),
       ),
       body: FitBackdrop(
         child: SafeArea(

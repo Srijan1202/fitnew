@@ -96,14 +96,13 @@ class _MonthlyReportScreenState extends ConsumerState<MonthlyReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final locked = ref.watch(isPremiumProvider) == false;
     final report = locked ? null : ref.watch(monthlyReportProvider(_month));
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('MONTHLY REPORT', style: textTheme.labelSmall),
+        title: const Text('Monthly report'),
       ),
       body: FitBackdrop(
         child: SafeArea(

@@ -143,7 +143,7 @@ class _FoodGuideScreenState extends ConsumerState<FoodGuideScreen> {
       appBar: AppBar(
         leading: const CloseButton(),
         centerTitle: false,
-        title: Text('WHAT SHOULD I EAT?', style: textTheme.labelSmall),
+        title: const Text('What should I eat?'),
       ),
       body: FitBackdrop(
         child: SafeArea(

@@ -40,14 +40,13 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final locked = ref.watch(isPremiumProvider) == false;
     final report = locked ? null : ref.watch(weeklyReportProvider(_week));
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('WEEKLY REPORT', style: textTheme.labelSmall),
+        title: const Text('Weekly report'),
       ),
       body: FitBackdrop(
         child: SafeArea(

@@ -79,7 +79,7 @@ class FoodSourcesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('FOOD DATA SOURCES', style: textTheme.labelSmall),
+        title: const Text('Food data sources'),
         centerTitle: false,
       ),
       body: FitBackdrop(

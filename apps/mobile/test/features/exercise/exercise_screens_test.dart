@@ -131,7 +131,7 @@ void main() {
     GoRouter.of(tester.element(find.byType(ExerciseBrowserScreen)))
         .push('/exercises/pick');
     await tester.pumpAndSettle();
-    expect(find.text('ADD EXERCISE'), findsOneWidget);
+    expect(find.text('Add exercise'), findsOneWidget);
     expect(repo.queries.last.muscle, isNull);
     expect(find.byKey(const ValueKey('filters.clear')), findsNothing);
 
@@ -143,9 +143,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('filters.done')));
     await tester.pumpAndSettle();
     expect(repo.queries.last.muscle, MuscleGroup.back);
-    GoRouter.of(tester.element(find.text('ADD EXERCISE'))).pop();
+    GoRouter.of(tester.element(find.text('Add exercise'))).pop();
     await tester.pumpAndSettle();
-    expect(find.text('LIBRARY'), findsOneWidget);
+    expect(find.text('Exercise library'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('filters.clear')),
       findsOneWidget,
@@ -303,7 +303,7 @@ void main() {
       await tester.pumpWidget(harness(initial: '/exercises/pick'));
       await tester.pumpAndSettle();
 
-      expect(find.text('ADD EXERCISE'), findsOneWidget);
+      expect(find.text('Add exercise'), findsOneWidget);
       expect(find.text(longName.name), findsOneWidget);
       expect(find.text('Back · Dumbbells + Machines + Cables'), findsOneWidget);
       // Nothing the detail screen owns leaks into the list.

@@ -107,6 +107,7 @@ class _TargetsEditorScreenState extends ConsumerState<TargetsEditorScreen> {
       appBar: AppBar(
         leading:
             BackButton(onPressed: _busy ? null : () => context.popOrHome()),
+        title: const Text('Set your own'),
       ),
       body: FitBackdrop(
         child: SafeArea(
@@ -143,10 +144,6 @@ class _TargetsEditorScreenState extends ConsumerState<TargetsEditorScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text('TARGETS', style: textTheme.labelSmall),
-                    const SizedBox(height: FitSpacing.xs),
-                    Text('Set your own', style: textTheme.displaySmall),
-                    const SizedBox(height: FitSpacing.sm),
                     Text(
                       'Choose your daily calories and protein. FITOS splits the rest into carbs and fat. '
                       'Your target stays through weight changes; changing your goal goes back to FITOS’s suggestion.',

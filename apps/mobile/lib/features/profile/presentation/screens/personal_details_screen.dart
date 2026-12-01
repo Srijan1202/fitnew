@@ -138,6 +138,7 @@ class _PersonalDetailsScreenState extends ConsumerState<PersonalDetailsScreen> {
         leading: BackButton(
           onPressed: _busy ? null : () => context.popOrHome(),
         ),
+        title: const Text('Personal details'),
       ),
       body: FitBackdrop(
         child: SafeArea(
@@ -177,10 +178,6 @@ class _PersonalDetailsScreenState extends ConsumerState<PersonalDetailsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('PROFILE', style: textTheme.labelSmall),
-            const SizedBox(height: FitSpacing.xs),
-            Text('Personal details', style: textTheme.displaySmall),
-            const SizedBox(height: FitSpacing.sm),
             Text(
               'Sex, height, weight and activity set your targets. When they change, FITOS recalculates the targets on its server; your earlier targets and weights are kept.',
               style: textTheme.bodyMedium?.copyWith(color: FitColors.ink60),

@@ -175,7 +175,6 @@ class _ExerciseBrowserScreenState extends ConsumerState<ExerciseBrowserScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final filters = ref.watch(_filtersProvider);
     final notifier = ref.read(_filtersProvider.notifier);
     final async = ref.watch(_listProvider);
@@ -184,10 +183,7 @@ class _ExerciseBrowserScreenState extends ConsumerState<ExerciseBrowserScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text(
-          widget.pickMode ? 'ADD EXERCISE' : 'LIBRARY',
-          style: textTheme.labelSmall,
-        ),
+        title: Text(widget.pickMode ? 'Add exercise' : 'Exercise library'),
         centerTitle: false,
         actions: <Widget>[
           // Beta 5.1 (owner): every demo on one page.

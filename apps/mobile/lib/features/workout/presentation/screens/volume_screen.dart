@@ -29,7 +29,7 @@ class VolumeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('TRAINING VOLUME', style: textTheme.labelSmall),
+        title: const Text('Training volume'),
         centerTitle: false,
       ),
       body: FitBackdrop(
@@ -264,8 +264,6 @@ class _VolumeBodyState extends State<_VolumeBody> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('Training volume', style: textTheme.displayMedium),
-              const SizedBox(height: FitSpacing.xs),
               Text(
                 "How much you've trained each muscle this week.",
                 style: textTheme.bodyLarge,

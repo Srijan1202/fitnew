@@ -66,6 +66,7 @@ class _GoalEditorScreenState extends ConsumerState<GoalEditorScreen> {
       appBar: AppBar(
         leading:
             BackButton(onPressed: _busy ? null : () => context.popOrHome()),
+        title: const Text('Change your goal'),
       ),
       body: FitBackdrop(
         child: SafeArea(
@@ -79,10 +80,6 @@ class _GoalEditorScreenState extends ConsumerState<GoalEditorScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('GOAL', style: textTheme.labelSmall),
-                const SizedBox(height: FitSpacing.xs),
-                Text('Change your goal', style: textTheme.displaySmall),
-                const SizedBox(height: FitSpacing.sm),
                 Text(
                   'Your calorie and protein targets are recomputed the moment you save.',
                   style: textTheme.bodyMedium,

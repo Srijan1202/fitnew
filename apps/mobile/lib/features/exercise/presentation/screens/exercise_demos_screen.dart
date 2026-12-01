@@ -47,7 +47,7 @@ class ExerciseDemosScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('EXERCISE DEMOS', style: t.labelSmall),
+        title: const Text('Exercise demos'),
         centerTitle: false,
       ),
       body: ListView(

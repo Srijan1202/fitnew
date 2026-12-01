@@ -216,7 +216,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('SEND FEEDBACK', style: textTheme.labelSmall),
+        title: const Text('Send feedback'),
       ),
       body: FitBackdrop(
         child: SafeArea(

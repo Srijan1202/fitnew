@@ -103,7 +103,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
         centerTitle: false,
-        title: Text('PRIVACY & DATA', style: textTheme.labelSmall),
+        title: const Text('Privacy & data'),
       ),
       body: FitBackdrop(
         child: SafeArea(

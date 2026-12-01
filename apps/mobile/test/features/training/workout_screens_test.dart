@@ -554,7 +554,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.byKey(ValueKey('$cardKey.replace')));
       await settle(tester);
-      expect(find.text('ADD EXERCISE'), findsOneWidget);
+      expect(find.text('Add exercise'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('exercise.push-up')));
       await settle(tester);
 

@@ -172,7 +172,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('ADD A FOOD', style: textTheme.labelSmall),
+        title: const Text('Add a food'),
         centerTitle: false,
       ),
       body: FitBackdrop(

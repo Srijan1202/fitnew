@@ -35,7 +35,7 @@ class HealthDataScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('HEALTH DATA', style: textTheme.labelSmall),
+        title: const Text('Health data'),
         centerTitle: false,
       ),
       body: FitBackdrop(
@@ -49,10 +49,8 @@ class HealthDataScreen extends ConsumerWidget {
               FitSpacing.xl,
             ),
             children: <Widget>[
-              Text('Health Connect', style: textTheme.displayMedium),
-              const SizedBox(height: FitSpacing.sm),
               Text(
-                'FITOS uses your activity, training, recovery and body data to make your daily recommendations more useful. It only reads; nothing is written back, sent to a server or to any AI service.',
+                'Through Health Connect, FITOS uses your activity, training, recovery and body data to make your daily recommendations more useful. It only reads; nothing is written back, sent to a server or to any AI service.',
                 style: textTheme.bodyLarge,
               ),
               const SizedBox(height: FitSpacing.lg),

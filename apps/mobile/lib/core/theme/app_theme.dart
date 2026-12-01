@@ -122,6 +122,9 @@ abstract final class FitTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         centerTitle: false,
+        // Beta 6.7.1 (UI rules): every page title is sentence case in this one
+        // style; a small caps context line goes above it only on item pages.
+        titleTextStyle: textTheme.titleLarge,
         foregroundColor: FitColors.ink,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
