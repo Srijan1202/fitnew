@@ -162,7 +162,8 @@ class EatScreen extends ConsumerWidget {
         child: _Hero(day: server),
       ),
       if (empty) ...<Widget>[
-        const SizedBox(height: FitSpacing.sm),
+        // Beta 6.7.1: room under the card's shadow (the line sat on it).
+        const SizedBox(height: FitSpacing.md),
         Text(
           v.date == today
               ? 'Nothing logged today.'
@@ -195,7 +196,11 @@ class EatScreen extends ConsumerWidget {
           ),
         ),
       // Phase 9: today's mess menu, for anyone with a mess (hidden otherwise).
-      if (v.date == today) TodaysMessStrip(today: today),
+      // Beta 6.7.1: a gap above it (the AI button touched it).
+      if (v.date == today) ...<Widget>[
+        const SizedBox(height: FitSpacing.sm),
+        TodaysMessStrip(today: today),
+      ],
       const SizedBox(height: FitSpacing.md),
       ...meals,
     ];
