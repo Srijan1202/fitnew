@@ -34,8 +34,10 @@ Future<bool> confirmDiscardSession(
           onPressed: () => Navigator.of(ctx).pop(false),
           child: const Text('Keep it'),
         ),
+        // Beta 6.7.1 (UI rules): a destructive confirm is red.
         FilledButton(
           key: const ValueKey('session.discard.confirm'),
+          style: FilledButton.styleFrom(backgroundColor: FitColors.oxide),
           onPressed: () => Navigator.of(ctx).pop(true),
           child: const Text('Discard'),
         ),

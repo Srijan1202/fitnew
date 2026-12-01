@@ -67,6 +67,8 @@ class TodaySessionPanel extends ConsumerWidget {
               // Beta 3.8: a session started by mistake can be thrown away.
               OutlinedButton(
                 key: const ValueKey('today.discard'),
+                style:
+                    OutlinedButton.styleFrom(foregroundColor: FitColors.oxide),
                 onPressed: () => confirmDiscardSession(context, ref, active),
                 child: const Text('Discard'),
               ),

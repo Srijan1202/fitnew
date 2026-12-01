@@ -91,6 +91,7 @@ class StartSessionButton extends ConsumerWidget {
           const SizedBox(width: FitSpacing.sm),
           OutlinedButton(
             key: const ValueKey('day.discard'),
+            style: OutlinedButton.styleFrom(foregroundColor: FitColors.oxide),
             onPressed: () => confirmDiscardSession(context, ref, active),
             child: const Text('Discard'),
           ),

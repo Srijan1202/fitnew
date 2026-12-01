@@ -264,6 +264,7 @@ class _LostPhotoHostState extends ConsumerState<LostPhotoHost> {
           actions: <Widget>[
             TextButton(
               key: const ValueKey('photos.lost.discard'),
+              style: TextButton.styleFrom(foregroundColor: FitColors.oxide),
               onPressed: () => Navigator.of(ctx).pop(false),
               child: const Text('Discard'),
             ),

@@ -274,6 +274,7 @@ class _Card extends StatelessWidget {
               if (onDiscardSession != null)
                 TextButton(
                   key: ValueKey('home.suggestion.${s.id}.discard'),
+                  style: TextButton.styleFrom(foregroundColor: FitColors.oxide),
                   onPressed: onDiscardSession,
                   child: const Text('Discard'),
                 ),
