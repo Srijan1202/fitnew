@@ -1,4 +1,5 @@
 import '../../../workout/presentation/widgets/plate_sheet.dart';
+import '../../../../core/format/fit_format.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/feedback/app_feedback.dart';
 import '../../../../core/config/app_features.dart';
@@ -57,7 +58,7 @@ class ProfileScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('Profile', style: textTheme.titleMedium),
+        title: const Text('Profile'),
       ),
       body: FitBackdrop(
         child: SafeArea(
@@ -764,5 +765,6 @@ String targetsLine(String since, String reason) {
     'reset-to-fitos' => 'back to FITOS targets',
     _ => null,
   };
-  return why == null ? 'Since $since' : 'Since $since · $why';
+  final when = FitFormat.isoDate(since);
+  return why == null ? 'Since $when' : 'Since $when · $why';
 }

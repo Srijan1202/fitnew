@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/format/fit_format.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/routing/navigation.dart';
 import '../../../../core/routing/router.dart';
@@ -9,7 +10,6 @@ import '../../../../core/theme/tokens.dart';
 import '../../../auth/presentation/widgets/auth_form_field.dart';
 import '../../domain/entities/workout.dart';
 import '../controllers/workout_providers.dart';
-import '../widgets/rest_bar.dart';
 import 'session_summary_screen.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 
@@ -52,7 +52,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.popOrHome()),
-        title: Text('HISTORY', style: textTheme.labelSmall),
+        title: const Text('History'),
         centerTitle: false,
       ),
       body: FitBackdrop(
@@ -157,8 +157,7 @@ class _Row extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final when = DateTime.parse(item.startedAt).toLocal();
-    final date =
-        '${when.day.toString().padLeft(2, '0')}.${when.month.toString().padLeft(2, '0')}.${when.year}';
+    final date = FitFormat.date(when);
     final abandoned = item.status == SessionStatus.abandoned;
     return InkWell(
       key: ValueKey('history.${item.id}'),
@@ -184,7 +183,7 @@ class _Row extends StatelessWidget {
                   Text(
                     abandoned
                         ? '$date · discarded'
-                        : '$date · ${item.workingSets} sets · ${item.durationSeconds == null ? '—' : formatClock(Duration(seconds: item.durationSeconds!))}'
+                        : '$date · ${item.workingSets} sets · ${item.durationSeconds == null ? '—' : FitFormat.duration(Duration(seconds: item.durationSeconds!))}'
                             '${item.prCount > 0 ? ' · ${item.prCount} PR' : ''}',
                     style: textTheme.bodyMedium?.copyWith(
                       color:
