@@ -253,17 +253,26 @@ void main() {
     // The extra row copies the row above.
     expect(textOf(tester, '$k.set.4.reps').data, '12');
 
+    // Beta 6.7.1: Drop set is in the card's ⋯ menu, greyed until a set is done.
+    await reveal(tester, find.byKey(ValueKey('$k.more')));
+    await tester.tap(find.byKey(ValueKey('$k.more')));
+    await settle(tester);
     expect(
-      tester.widget<TextButton>(find.byKey(ValueKey('$k.dropSet'))).onPressed,
-      isNull,
+      tester
+          .widget<PopupMenuItem<int>>(find.byKey(ValueKey('$k.dropSet')))
+          .enabled,
+      isFalse,
     );
+    await tester.tapAt(const Offset(4, 4));
+    await settle(tester);
     // The cards are taller as blocks (ADR-029): bring each control into view,
     // up or down, before tapping it.
     await tester.ensureVisible(find.byKey(ValueKey('$k.set.1.done')));
     await settle(tester);
     await tester.tap(find.byKey(ValueKey('$k.set.1.done')));
     await settle(tester);
-    await tester.ensureVisible(find.byKey(ValueKey('$k.dropSet')));
+    await reveal(tester, find.byKey(ValueKey('$k.more')));
+    await tester.tap(find.byKey(ValueKey('$k.more')));
     await settle(tester);
     await tester.tap(find.byKey(ValueKey('$k.dropSet')));
     await settle(tester);
@@ -291,7 +300,9 @@ void main() {
       (tester) async {
     final s = await pumpSession(tester, offline: true);
     final k = squatKey(s);
-    await reveal(tester, find.byKey(ValueKey('$k.supersetToggle')));
+    await reveal(tester, find.byKey(ValueKey('$k.more')));
+    await tester.tap(find.byKey(ValueKey('$k.more')));
+    await settle(tester);
     await tester.tap(find.byKey(ValueKey('$k.supersetToggle')));
     await settle(tester);
     expect(find.byKey(ValueKey('$k.superset')), findsOneWidget);
@@ -300,6 +311,9 @@ void main() {
         .session(s.clientSessionId))!;
     expect(local.exercises[0].supersetGroup, 1);
     expect(local.exercises[1].supersetGroup, 1);
+    await reveal(tester, find.byKey(ValueKey('$k.more')));
+    await tester.tap(find.byKey(ValueKey('$k.more')));
+    await settle(tester);
     await tester.tap(find.byKey(ValueKey('$k.supersetToggle')));
     await settle(tester);
     expect(find.byKey(ValueKey('$k.superset')), findsNothing);

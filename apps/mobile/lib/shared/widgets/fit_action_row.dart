@@ -13,7 +13,9 @@ class FitAction {
   });
 
   final String label;
-  final VoidCallback onPressed;
+
+  /// Null: shown but not available yet (greyed, as a button or in the menu).
+  final VoidCallback? onPressed;
   final Key key;
   final IconData? icon;
 
@@ -62,12 +64,13 @@ class FitActionRow extends StatelessWidget {
             key: menuKey,
             tooltip: 'More',
             icon: Icon(Icons.more_horiz, color: FitColors.ink60),
-            onSelected: (i) => rest[i].onPressed(),
+            onSelected: (i) => rest[i].onPressed?.call(),
             itemBuilder: (_) => [
               for (final (i, a) in rest.indexed)
                 PopupMenuItem<int>(
                   key: a.key,
                   value: i,
+                  enabled: a.onPressed != null,
                   child: Text(
                     a.label,
                     style: a.destructive

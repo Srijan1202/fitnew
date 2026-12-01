@@ -7,6 +7,7 @@ import '../../../training/domain/entities/program.dart';
 import '../../../training/presentation/widgets/set_row.dart';
 import '../../../profile/domain/entities/vocabulary.dart';
 import '../../domain/entities/workout.dart';
+import '../../../../shared/widgets/fit_action_row.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 import 'plate_sheet.dart';
 import '../../../exercise/data/demo_approvals_api.dart';
@@ -366,43 +367,42 @@ class SessionExerciseCard extends StatelessWidget {
                   ),
                 for (final row in rows) _row(context, key, row),
                 const SizedBox(height: FitSpacing.sm),
-                Wrap(
-                  spacing: FitSpacing.sm,
-                  children: <Widget>[
-                    TextButton(
+                // Beta 6.7.1: the sets on one line, the rest in ⋯ (was six
+                // links in two rows).
+                FitActionRow(
+                  menuKey: ValueKey('$key.more'),
+                  actions: <FitAction>[
+                    FitAction(
+                      '+ Add set',
+                      onAddSet,
                       key: ValueKey('$key.addSet'),
-                      onPressed: onAddSet,
-                      child: const Text('+ Add set'),
                     ),
-                    TextButton(
+                    FitAction(
+                      '− Remove set',
+                      onRemoveSet,
                       key: ValueKey('$key.removeSet'),
-                      onPressed: onRemoveSet,
-                      child: const Text('− Remove set'),
                     ),
-                    TextButton(
+                    FitAction(
+                      'Drop set',
+                      onDropSet,
                       key: ValueKey('$key.dropSet'),
-                      onPressed: onDropSet,
-                      child: const Text('Drop set'),
                     ),
                     if (canSuperset)
-                      TextButton(
+                      FitAction(
+                        supersetWithNext ? 'Un-superset' : 'Superset with next',
+                        onSupersetToggle,
                         key: ValueKey('$key.supersetToggle'),
-                        onPressed: onSupersetToggle,
-                        child: Text(
-                          supersetWithNext
-                              ? 'Un-superset'
-                              : 'Superset with next',
-                        ),
                       ),
-                    TextButton(
+                    FitAction(
+                      'Replace',
+                      onReplace,
                       key: ValueKey('$key.replace'),
-                      onPressed: onReplace,
-                      child: const Text('Replace'),
                     ),
-                    TextButton(
+                    FitAction(
+                      'Remove',
+                      onRemove,
                       key: ValueKey('$key.remove'),
-                      onPressed: onRemove,
-                      child: const Text('Remove'),
+                      destructive: true,
                     ),
                   ],
                 ),
