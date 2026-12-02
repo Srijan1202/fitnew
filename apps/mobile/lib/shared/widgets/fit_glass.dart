@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/motion.dart';
 import '../../core/theme/tokens.dart';
 
 /// ADR-029: the iPhone-like look of the glass palettes — rounded, slightly
@@ -268,6 +269,16 @@ class FitPageTransitions extends PageTransitionsBuilder {
 
   final PageTransitionsBuilder inner;
 
+  // Beta 6.9 (M4): the platform's own motion in full. On Android that is the
+  // Android 14 fade-forwards slide with predictive back; without these two
+  // the old page did not move and the timing fell back to 300 ms.
+  @override
+  Duration get transitionDuration => inner.transitionDuration;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition =>
+      inner.delegatedTransition;
+
   @override
   Widget buildTransitions<T>(
     PageRoute<T> route,
@@ -276,13 +287,16 @@ class FitPageTransitions extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) =>
-      inner.buildTransitions(
-        route,
-        context,
-        animation,
-        secondaryAnimation,
-        FitCanvas(child: child),
-      );
+      // Under reduced motion the page simply appears.
+      FitMotion.reduced(context)
+          ? FitCanvas(child: child)
+          : inner.buildTransitions(
+              route,
+              context,
+              animation,
+              secondaryAnimation,
+              FitCanvas(child: child),
+            );
 }
 
 /// A screen's body on the canvas. The glow is now the route's

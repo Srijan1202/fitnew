@@ -7,6 +7,7 @@ import '../../../core/config/app_features.dart';
 import '../../../core/routing/router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
+import '../../../shared/widgets/fit_index_fade.dart';
 import '../../../shared/widgets/fit_mode_switch.dart';
 import '../../health/domain/entities/health.dart';
 import '../../health/presentation/controllers/health_providers.dart';
@@ -114,7 +115,7 @@ class _HomeTabScreenState extends ConsumerState<HomeTabScreen> {
             child: MediaQuery.removePadding(
               context: context,
               removeTop: true,
-              child: IndexedStack(
+              child: FitModeStack(
                 index: mode.index,
                 children: <Widget>[
                   part(HomeMode.today, const HomeScreen()),

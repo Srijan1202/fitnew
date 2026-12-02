@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/motion.dart';
 import '../../core/theme/tokens.dart';
 
 /// One half of a [FitModeSwitch].
@@ -36,7 +37,6 @@ class FitModeSwitch<T> extends StatelessWidget {
 
   static const _height = 52.0;
   static const _inset = 4.0;
-  static const duration = Duration(milliseconds: 220);
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +67,9 @@ class FitModeSwitch<T> extends StatelessWidget {
         children: <Widget>[
           AnimatedAlign(
             alignment: Alignment(-1 + 2 * chosen / (halves.length - 1), 0),
-            duration: duration,
-            curve: Curves.easeOutCubic,
+            // Beta 6.9 (M3): the shared timing; still under reduced motion.
+            duration: FitMotion.of(context, FitMotion.standard),
+            curve: FitMotion.enter,
             child: FractionallySizedBox(
               widthFactor: 1 / halves.length,
               heightFactor: 1,
@@ -91,7 +92,10 @@ class FitModeSwitch<T> extends StatelessWidget {
                     icon: half.icon,
                     on: value == half.value,
                     radius: radius - _inset,
-                    onTap: () => onChanged(half.value),
+                    onTap: () {
+                      FitMotion.tick();
+                      onChanged(half.value);
+                    },
                     textKey: half.key,
                     // Beta 6.3: four parts fit a phone with smaller labels
                     // and no icons.
@@ -142,7 +146,7 @@ class _Segment extends StatelessWidget {
               tween: ColorTween(
                 end: on ? FitColors.onAccent : FitColors.ink60,
               ),
-              duration: FitModeSwitch.duration,
+              duration: FitMotion.of(context, FitMotion.standard),
               builder: (_, colour, __) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[

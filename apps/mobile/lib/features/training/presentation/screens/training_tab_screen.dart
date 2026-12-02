@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_features.dart';
 import '../../../../core/theme/tokens.dart';
+import '../../../../shared/widgets/fit_index_fade.dart';
 import '../../../../shared/widgets/fit_mode_switch.dart';
 import '../../../running/presentation/screens/running_home_screen.dart';
 import 'workout_week_screen.dart';
@@ -80,7 +81,7 @@ class _TrainingTabScreenState extends ConsumerState<TrainingTabScreen> {
             child: MediaQuery.removePadding(
               context: context,
               removeTop: true,
-              child: IndexedStack(
+              child: FitModeStack(
                 index: mode.index,
                 children: [
                   const WorkoutWeekScreen(),

@@ -8,6 +8,7 @@ import '../../../core/routing/navigation.dart';
 import '../../../core/routing/router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
+import '../../../shared/widgets/fit_index_fade.dart';
 import '../../../shared/widgets/fit_mode_switch.dart';
 import '../domain/community.dart';
 import 'community_providers.dart';
@@ -169,7 +170,7 @@ class _ClubScreenState extends ConsumerState<ClubScreen> {
               ),
             ),
             Expanded(
-              child: IndexedStack(
+              child: FitModeStack(
                 index: _half.index,
                 children: [
                   _board(context, clubId, c),

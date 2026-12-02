@@ -6,6 +6,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/routing/router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
+import '../../../shared/widgets/fit_index_fade.dart';
 import '../../../shared/widgets/fit_mode_switch.dart';
 import '../../premium/presentation/profile_avatar.dart';
 import '../../privacy/presentation/policy_text.dart';
@@ -455,7 +456,7 @@ class _Joined extends ConsumerWidget {
           ),
         ),
         Expanded(
-          child: IndexedStack(
+          child: FitModeStack(
             index: tab.index,
             children: [
               const FeedView(),

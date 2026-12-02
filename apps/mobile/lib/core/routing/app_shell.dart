@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../shared/widgets/fit_index_fade.dart';
 import '../theme/tokens.dart';
 
 /// One destination on the bottom bar. Order is the branch order.
@@ -92,7 +93,8 @@ class AppShell extends StatelessWidget {
         // Phase 6.5: the bar floats over the content, so the body extends
         // under it; screens keep their bottom SafeArea / padding.
         extendBody: true,
-        body: navigationShell,
+        // Beta 6.9 (M4): a tab fades in; no slide between tabs.
+        body: FitIndexFade(index: index, shift: 0, child: navigationShell),
         bottomNavigationBar: FitBottomBar(selected: index, onSelect: _select),
       ),
     );
