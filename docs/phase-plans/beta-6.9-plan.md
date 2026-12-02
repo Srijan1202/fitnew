@@ -1,6 +1,13 @@
 # Beta 6.9 plan — Motion and polish
 
-**Status:** waiting for the owner's answers (§6).
+**Status:** GO (2026-12-02). The owner took every recommendation:
+
+| # | Answer |
+|---|---|
+| Q1 | **Patch 2 on 6.7** (+40); the package updates stay a separate full APK. |
+| Q2 | Confetti for **records, badges and streak milestones** only. |
+| Q3 | Haptics **follow the phone**, with no FITOS switch. |
+| Q4 | **Subtle.** |
 
 **Asked by the owner (2026-12-02):** "6.9 animations all", meaning all ten suggestions made after the 6.8 walk-through.
 
