@@ -65,7 +65,7 @@ class RecommendationSheet extends ConsumerWidget {
             const SizedBox(height: FitSpacing.xs),
             if (r != null) ...<Widget>[
               Text(
-                '${SessionExerciseCard.actionGlyph(r.action)} ${SessionExerciseCard.recommendationLabel(r)}',
+                '${SessionExerciseCard.actionGlyph(r.action)} ${SessionExerciseCard.recommendationLabel(r, equipment: exercise.equipment)}',
                 style: textTheme.displaySmall?.copyWith(
                   color: SessionExerciseCard.actionColor(r.action),
                 ),
@@ -136,7 +136,7 @@ class RecommendationSheet extends ConsumerWidget {
                   Navigator.of(context).pop();
                 },
                 child: Text(
-                  'Apply ${SessionExerciseCard.recommendationLabel(r)}',
+                  'Apply ${SessionExerciseCard.recommendationLabel(r, equipment: exercise.equipment)}',
                 ),
               ),
             ],

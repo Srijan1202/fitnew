@@ -122,10 +122,24 @@ class SessionExerciseCard extends StatelessWidget {
   static String _kg(double v) =>
       v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
-  /// "65 kg × 6" / "× 12 (bodyweight)" — the recommendation in one line.
-  static String recommendationLabel(ProgressionRecommendation r) {
-    final load = r.weightKg == null ? 'bodyweight' : '${_kg(r.weightKg!)} kg';
-    return '$load × ${r.repTarget}';
+  /// Equipment that carries no added load: a lift using only these is a
+  /// bodyweight lift (the API's progression NO_LOAD set, beta 6.7.1).
+  static const Set<Equipment> _noLoad = <Equipment>{
+    Equipment.bodyweight,
+    Equipment.pullUpBar,
+    Equipment.resistanceBand,
+  };
+
+  /// "65 kg × 6" / "bodyweight × 12" — the recommendation in one line. A
+  /// loaded lift with no weight yet (a baseline) says just "3–6 reps", never
+  /// "bodyweight" (beta 6.7.1: Barbell Row read "bodyweight × 3–6").
+  static String recommendationLabel(
+    ProgressionRecommendation r, {
+    List<Equipment> equipment = const <Equipment>[],
+  }) {
+    if (r.weightKg != null) return '${_kg(r.weightKg!)} kg × ${r.repTarget}';
+    if (equipment.every(_noLoad.contains)) return 'bodyweight × ${r.repTarget}';
+    return '${r.repTarget} reps';
   }
 
   /// Plan targets summarised: "4 × 6–12 @ 80 kg".
@@ -267,7 +281,7 @@ class SessionExerciseCard extends StatelessWidget {
                                 key: ValueKey('$key.recommendation'),
                                 onTap: onRecommendationTap,
                                 child: Text(
-                                  '${actionGlyph(x.recommendation!.action)} ${recommendationLabel(x.recommendation!)} — ${x.recommendation!.reason}',
+                                  '${actionGlyph(x.recommendation!.action)} ${recommendationLabel(x.recommendation!, equipment: x.equipment)} — ${x.recommendation!.reason}',
                                   style: textTheme.bodyMedium?.copyWith(
                                     color:
                                         actionColor(x.recommendation!.action),
