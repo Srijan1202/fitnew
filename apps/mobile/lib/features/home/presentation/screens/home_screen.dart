@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/routing/router.dart';
+import '../../../../shared/widgets/fit_enter.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../health/domain/entities/health.dart';
@@ -239,17 +240,27 @@ class HomeScreen extends ConsumerWidget {
                   // Beta 3.5: a newer beta, on top of Home (the dialog is at
                   // the app root).
                   const UpdateBanner(),
-                  HomeHeader(
-                    hour: c.hourOfDay,
-                    date: c.date,
-                    name: c.displayName,
+                  // Beta 6.9 (M5): Home's blocks come in one after another
+                  // the first time it opens.
+                  FitEnter(
+                    group: 'home',
+                    order: 0,
+                    child: HomeHeader(
+                      hour: c.hourOfDay,
+                      date: c.date,
+                      name: c.displayName,
+                    ),
                   ),
                   if (ref.watch(askForNameProvider)) const NamePrompt(),
                   // Beta 3.4: new streak rewards, celebrated once.
                   const _RewardsCelebration(),
                   // Beta 3.3: the streak and the weekly goal ring.
                   if (ref.watch(streakProvider).value case final s?)
-                    StreakCard(streak: s),
+                    FitEnter(
+                      group: 'home',
+                      order: 1,
+                      child: StreakCard(streak: s),
+                    ),
                   if (ref.watch(homeServerFailureProvider) case final f?)
                     ServerNotice(
                       message: f.message,
@@ -270,7 +281,11 @@ class HomeScreen extends ConsumerWidget {
                   if (loading && carousel.isEmpty)
                     const HomeSkeleton()
                   else if (carousel.isNotEmpty || status != null) ...<Widget>[
-                    const SectionLabel('Your next move'),
+                    const FitEnter(
+                      group: 'home',
+                      order: 2,
+                      child: SectionLabel('Your next move'),
+                    ),
                     if (status != null)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
@@ -287,28 +302,52 @@ class HomeScreen extends ConsumerWidget {
                         ),
                       ),
                     if (carousel.isNotEmpty)
-                      SuggestionCarousel(
-                        key: const ValueKey('home.carousel'),
-                        suggestions: carousel,
-                        recorded: ref.watch(todayRecordedProvider),
-                        messConfigured: _messConfigured(ref),
-                        onAction: (s) => _act(context, ref, s),
-                        onOpen: (s) => _open(context, ref, s),
-                        onDismiss: (s) => _dismiss(ref, s),
-                        onDiscardSession: (s) => _discard(context, ref, s),
-                        onShown: (s) => _record(ref, s, TodayEventName.shown),
+                      FitEnter(
+                        group: 'home',
+                        order: 2,
+                        child: SuggestionCarousel(
+                          key: const ValueKey('home.carousel'),
+                          suggestions: carousel,
+                          recorded: ref.watch(todayRecordedProvider),
+                          messConfigured: _messConfigured(ref),
+                          onAction: (s) => _act(context, ref, s),
+                          onOpen: (s) => _open(context, ref, s),
+                          onDismiss: (s) => _dismiss(ref, s),
+                          onDiscardSession: (s) => _discard(context, ref, s),
+                          onShown: (s) => _record(ref, s, TodayEventName.shown),
+                        ),
                       ),
                   ],
                   const SizedBox(height: FitSpacing.lg),
-                  const SectionLabel('Today'),
-                  TodayMetrics(context: c),
+                  const FitEnter(
+                    group: 'home',
+                    order: 3,
+                    child: SectionLabel('Today'),
+                  ),
+                  FitEnter(
+                    group: 'home',
+                    order: 3,
+                    child: TodayMetrics(context: c),
+                  ),
                   // Beta 6.0 (ADR-059): water, one tap a glass.
-                  const WaterHomeCard(),
+                  const FitEnter(
+                    group: 'home',
+                    order: 4,
+                    child: WaterHomeCard(),
+                  ),
                   const SizedBox(height: FitSpacing.lg),
-                  const SectionLabel('Recovery'),
-                  RecoverySection(
-                    context: c,
-                    checkIn: ref.watch(recoveryTodayProvider).value?.today,
+                  const FitEnter(
+                    group: 'home',
+                    order: 5,
+                    child: SectionLabel('Recovery'),
+                  ),
+                  FitEnter(
+                    group: 'home',
+                    order: 5,
+                    child: RecoverySection(
+                      context: c,
+                      checkIn: ref.watch(recoveryTodayProvider).value?.today,
+                    ),
                   ),
                   if (_showBody(c)) ...<Widget>[
                     const SizedBox(height: FitSpacing.lg),
@@ -316,11 +355,23 @@ class HomeScreen extends ConsumerWidget {
                     BodySection(context: c),
                   ],
                   const SizedBox(height: FitSpacing.lg),
-                  const SectionLabel('This week'),
-                  WeekSection(week: c.week),
+                  const FitEnter(
+                    group: 'home',
+                    order: 6,
+                    child: SectionLabel('This week'),
+                  ),
+                  FitEnter(
+                    group: 'home',
+                    order: 6,
+                    child: WeekSection(week: c.week),
+                  ),
                   const SizedBox(height: FitSpacing.lg),
                   // Beta 5.8 (ADR-057): friends, clubs and the world board.
-                  const CommunityHomeCard(),
+                  const FitEnter(
+                    group: 'home',
+                    order: 7,
+                    child: CommunityHomeCard(),
+                  ),
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: FitSpacing.screen,

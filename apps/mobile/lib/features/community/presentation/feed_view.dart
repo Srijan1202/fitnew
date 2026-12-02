@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/routing/router.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../shared/widgets/fit_enter.dart';
 import '../../../shared/widgets/fit_glass.dart';
 import '../../premium/presentation/profile_avatar.dart';
 import '../domain/community.dart';
@@ -164,24 +165,33 @@ class _FeedState extends ConsumerState<FeedView> {
                 // Beta 6.7 (R4): posts under Today, Yesterday or the date.
                 for (final (gi, g) in feedDays(posts, _now).indexed) ...[
                   if (gi > 0) const SizedBox(height: FitSpacing.lg),
-                  Text(
-                    g.label.toUpperCase(),
-                    key: ValueKey('feed.day.$gi'),
-                    style: t.labelSmall,
+                  // Beta 6.9 (M5): the first days come in one by one.
+                  FitEnter(
+                    group: club == null ? 'feed' : 'clubFeed',
+                    order: gi * 2,
+                    child: Text(
+                      g.label.toUpperCase(),
+                      key: ValueKey('feed.day.$gi'),
+                      style: t.labelSmall,
+                    ),
                   ),
                   const SizedBox(height: FitSpacing.sm),
-                  FitBlock(
-                    child: Column(
-                      children: [
-                        for (final (i, p) in g.posts.indexed) ...[
-                          if (i > 0) const FitRule(),
-                          _PostTile(
-                            post: p,
-                            now: _now,
-                            onCheer: p.mine ? null : () => _cheer(p),
-                          ),
+                  FitEnter(
+                    group: club == null ? 'feed' : 'clubFeed',
+                    order: gi * 2 + 1,
+                    child: FitBlock(
+                      child: Column(
+                        children: [
+                          for (final (i, p) in g.posts.indexed) ...[
+                            if (i > 0) const FitRule(),
+                            _PostTile(
+                              post: p,
+                              now: _now,
+                              onCheer: p.mine ? null : () => _cheer(p),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ],

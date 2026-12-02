@@ -7,6 +7,7 @@ import '../../../core/config/app_features.dart';
 import '../../../core/routing/router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
+import '../../../shared/widgets/fit_enter.dart';
 import '../../../shared/widgets/fit_index_fade.dart';
 import '../../../shared/widgets/fit_mode_switch.dart';
 import '../../health/domain/entities/health.dart';
@@ -383,7 +384,11 @@ class _ProgressHalf extends ConsumerWidget {
                 backgroundColor: FitColors.paper2,
               ),
             ),
-          if (s != null) ...ProgressScreen._sections(context, ref, s),
+          // Beta 6.9 (M5): the sections come in one by one.
+          if (s != null)
+            for (final (i, w)
+                in ProgressScreen._sections(context, ref, s).indexed)
+              FitEnter(group: 'progress', order: i, child: w),
         ],
       ),
     );

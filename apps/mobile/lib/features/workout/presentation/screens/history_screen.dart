@@ -11,6 +11,7 @@ import '../../../auth/presentation/widgets/auth_form_field.dart';
 import '../../domain/entities/workout.dart';
 import '../controllers/workout_providers.dart';
 import 'session_summary_screen.dart';
+import '../../../../shared/widgets/fit_enter.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 
 /// Completed (and abandoned) sessions, newest first, with more on scroll.
@@ -133,9 +134,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                         ),
                       );
                     }
-                    return FitBlock(
-                      margin: const EdgeInsets.symmetric(horizontal: 12),
-                      child: _Row(item: items[i]),
+                    // Beta 6.9 (M5): the first sessions come in one by one.
+                    return FitEnter(
+                      group: 'history',
+                      order: i,
+                      child: FitBlock(
+                        margin: const EdgeInsets.symmetric(horizontal: 12),
+                        child: _Row(item: items[i]),
+                      ),
                     );
                   },
                 ),
