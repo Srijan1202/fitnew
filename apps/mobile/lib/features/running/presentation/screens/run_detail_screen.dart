@@ -47,7 +47,10 @@ class RunDetailScreen extends ConsumerWidget {
           TextButton(
             key: const ValueKey('run.delete.yes'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text('Delete', style: TextStyle(color: FitColors.oxide)),
+            child: Text(
+              'Delete',
+              style: TextStyle(color: FitColors.oxide),
+            ),
           ),
         ],
       ),
@@ -83,16 +86,19 @@ class RunDetailScreen extends ConsumerWidget {
                 'delete' => _delete(context, ref),
                 _ => null,
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(
+              itemBuilder: (_) => [
+                const PopupMenuItem(
                   key: ValueKey('run.edit'),
                   value: 'edit',
                   child: Text('Edit name, note and effort'),
                 ),
                 PopupMenuItem(
-                  key: ValueKey('run.delete'),
+                  key: const ValueKey('run.delete'),
                   value: 'delete',
-                  child: Text('Delete run'),
+                  child: Text(
+                    'Delete run',
+                    style: TextStyle(color: FitColors.oxide),
+                  ),
                 ),
               ],
             ),

@@ -570,9 +570,16 @@ class _ActiveSessionScreenState extends ConsumerState<ActiveSessionScreen> {
                     _discard(session);
                 }
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'add', child: Text('Add exercise')),
-                PopupMenuItem(value: 'discard', child: Text('Discard session')),
+              itemBuilder: (_) => [
+                const PopupMenuItem(value: 'add', child: Text('Add exercise')),
+                // Beta 6.7.1 (UI rules): a destructive entry is red.
+                PopupMenuItem(
+                  value: 'discard',
+                  child: Text(
+                    'Discard session',
+                    style: TextStyle(color: FitColors.oxide),
+                  ),
+                ),
               ],
             ),
           ],

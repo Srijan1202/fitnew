@@ -50,15 +50,21 @@ class PersonProfileScreen extends ConsumerWidget {
               },
               itemBuilder: (_) => [
                 if (p.friend)
-                  const PopupMenuItem(
-                    key: ValueKey('person.unfriend'),
+                  PopupMenuItem(
+                    key: const ValueKey('person.unfriend'),
                     value: 'unfriend',
-                    child: Text('Unfriend'),
+                    child: Text(
+                      'Unfriend',
+                      style: TextStyle(color: FitColors.oxide),
+                    ),
                   ),
-                const PopupMenuItem(
-                  key: ValueKey('person.block'),
+                PopupMenuItem(
+                  key: const ValueKey('person.block'),
                   value: 'block',
-                  child: Text('Block'),
+                  child: Text(
+                    'Block',
+                    style: TextStyle(color: FitColors.oxide),
+                  ),
                 ),
                 const PopupMenuItem(
                   key: ValueKey('person.report'),

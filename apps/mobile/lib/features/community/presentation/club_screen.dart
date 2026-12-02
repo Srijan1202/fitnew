@@ -125,10 +125,13 @@ class _ClubScreenState extends ConsumerState<ClubScreen> {
                 value: 'report',
                 child: Text('Report the club name'),
               ),
-              const PopupMenuItem(
-                key: ValueKey('club.leave'),
+              PopupMenuItem(
+                key: const ValueKey('club.leave'),
                 value: 'leave',
-                child: Text('Leave the club'),
+                child: Text(
+                  'Leave the club',
+                  style: TextStyle(color: FitColors.oxide),
+                ),
               ),
             ],
           ),

@@ -77,12 +77,18 @@ class PlanCard extends ConsumerWidget {
                   if (v == 'stop') _stop(context, ref);
                   if (v == 'new') context.push(Routes.runPlanNew);
                 },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'new', child: Text('Make a new plan')),
+                itemBuilder: (_) => [
+                  const PopupMenuItem(
+                    value: 'new',
+                    child: Text('Make a new plan'),
+                  ),
                   PopupMenuItem(
-                    key: ValueKey('running.plan.stop'),
+                    key: const ValueKey('running.plan.stop'),
                     value: 'stop',
-                    child: Text('Stop this plan'),
+                    child: Text(
+                      'Stop this plan',
+                      style: TextStyle(color: FitColors.oxide),
+                    ),
                   ),
                 ],
               ),
@@ -135,7 +141,10 @@ class PlanCard extends ConsumerWidget {
           TextButton(
             key: const ValueKey('running.plan.stop.yes'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text('Stop', style: TextStyle(color: FitColors.oxide)),
+            child: Text(
+              'Stop',
+              style: TextStyle(color: FitColors.oxide),
+            ),
           ),
         ],
       ),

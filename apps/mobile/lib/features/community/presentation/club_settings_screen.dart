@@ -282,7 +282,10 @@ class ClubSettingsScreen extends ConsumerWidget {
                                       'clubSettings.remove.${m.handle}',
                                     ),
                                     value: 'remove',
-                                    child: const Text('Remove from the club'),
+                                    child: Text(
+                                      'Remove from the club',
+                                      style: TextStyle(color: FitColors.oxide),
+                                    ),
                                   ),
                                 ],
                               ),
