@@ -42,6 +42,19 @@ void main() {
     );
   });
 
+  test('isBodyweightLift: only no-load equipment', () {
+    expect(isBodyweightLift(const [Equipment.pullUpBar]), isTrue);
+    expect(
+      isBodyweightLift(const [Equipment.bodyweight, Equipment.resistanceBand]),
+      isTrue,
+    );
+    expect(isBodyweightLift(const [Equipment.barbell]), isFalse);
+    expect(
+      isBodyweightLift(const [Equipment.pullUpBar, Equipment.dumbbell]),
+      isFalse,
+    );
+  });
+
   test('a bodyweight lift reads "bodyweight × reps"', () {
     expect(
       SessionExerciseCard.recommendationLabel(

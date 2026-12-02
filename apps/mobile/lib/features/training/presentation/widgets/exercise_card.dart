@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/tokens.dart';
 import '../../../exercise/presentation/controllers/exercise_providers.dart';
+import '../../../profile/domain/entities/vocabulary.dart';
 import '../../../workout/domain/entities/workout.dart';
 import '../../domain/entities/program.dart';
 import 'set_row.dart';
@@ -122,17 +123,21 @@ class ExerciseCard extends ConsumerWidget {
                   children: <Widget>[
                     Text(x.prescription, style: textTheme.titleMedium),
                     const SizedBox(height: FitSpacing.xs),
+                    // Beta 6.7.1: a bodyweight lift (Chin-Up) with no weight
+                    // reads a quiet "bodyweight", not the amber nudge.
                     Text(
                       weight != null
                           ? '${_kg(weight)} kg'
                           : lastTop != null
                               ? 'last ${_kg(lastTop)} kg'
-                              : 'set weight',
+                              : isBodyweightLift(x.equipment)
+                                  ? 'bodyweight'
+                                  : 'set weight',
                       key: ValueKey('$cardKey.weight'),
                       style: textTheme.bodyMedium?.copyWith(
                         color: weight != null
                             ? FitColors.ink
-                            : lastTop != null
+                            : lastTop != null || isBodyweightLift(x.equipment)
                                 ? FitColors.ink60
                                 : FitColors.amber,
                       ),

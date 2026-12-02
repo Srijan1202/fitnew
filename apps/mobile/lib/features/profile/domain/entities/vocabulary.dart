@@ -156,6 +156,18 @@ enum Equipment {
   final String label;
 }
 
+/// Equipment that adds no load. A lift using only these is a bodyweight lift
+/// (the API's progression NO_LOAD set; beta 6.7.1).
+const Set<Equipment> noLoadEquipment = <Equipment>{
+  Equipment.bodyweight,
+  Equipment.pullUpBar,
+  Equipment.resistanceBand,
+};
+
+/// True for a bodyweight lift: every piece of its equipment adds no load.
+bool isBodyweightLift(List<Equipment> equipment) =>
+    equipment.every(noLoadEquipment.contains);
+
 /// SAFETY-CRITICAL on the server: a hard filter, never a penalty (§9.2).
 enum Allergen {
   @JsonValue('peanut')
