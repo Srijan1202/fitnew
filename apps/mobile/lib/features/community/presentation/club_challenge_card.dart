@@ -6,6 +6,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
 import '../domain/club_goals.dart';
 import 'community_providers.dart';
+import '../../../shared/widgets/fit_tween.dart';
 
 /// Beta 6.5 (K2, owner Q2): the club's goal for the month at the top of its
 /// board: the bar, "143 of 200 sessions · 11 days left", your part, and the
@@ -95,12 +96,15 @@ class ClubChallengeCard extends ConsumerWidget {
               const SizedBox(height: FitSpacing.sm),
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  key: const ValueKey('challenge.bar'),
-                  value: c.progress,
-                  minHeight: 8,
-                  backgroundColor: FitColors.rule,
-                  color: FitColors.accent,
+                child: FitFill(
+                  value: (c.progress).toDouble(),
+                  builder: (_, v) => LinearProgressIndicator(
+                    key: const ValueKey('challenge.bar'),
+                    value: v,
+                    minHeight: 8,
+                    backgroundColor: FitColors.rule,
+                    color: FitColors.accent,
+                  ),
                 ),
               ),
               const SizedBox(height: FitSpacing.sm),

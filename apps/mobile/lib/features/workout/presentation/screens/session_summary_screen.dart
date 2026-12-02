@@ -10,6 +10,7 @@ import '../controllers/workout_providers.dart';
 import '../widgets/rest_bar.dart';
 import '../widgets/sync_pill.dart';
 import '../../../../shared/widgets/fit_glass.dart';
+import '../../../../shared/widgets/fit_tween.dart';
 
 /// After Finish: what the session amounted to. Duration, sets and tonnage
 /// are arithmetic over the phone's rows and show at once; hard sets per
@@ -95,11 +96,20 @@ class SummaryBody extends StatelessWidget {
               value: formatClock(duration),
               keyName: 'summary.time',
             ),
-            _Metric(label: 'SETS', value: '$working', keyName: 'summary.sets'),
+            // Beta 6.9 (M1): sets and weight moved count up.
+            _Metric(
+              label: 'SETS',
+              value: '$working',
+              keyName: 'summary.sets',
+              count: working.toDouble(),
+              show: (v) => '${v.round()}',
+            ),
             _Metric(
               label: 'KG MOVED',
               value: _kg(tonnage),
               keyName: 'summary.tonnage',
+              count: tonnage,
+              show: (v) => _kg(v == tonnage ? v : v.roundToDouble()),
             ),
           ],
         ),
@@ -203,11 +213,17 @@ class _Metric extends StatelessWidget {
     required this.label,
     required this.value,
     required this.keyName,
+    this.count,
+    this.show,
   });
 
   final String label;
   final String value;
   final String keyName;
+
+  /// When set, the number counts up to [count], written by [show].
+  final double? count;
+  final String Function(double v)? show;
 
   @override
   Widget build(BuildContext context) {
@@ -217,7 +233,15 @@ class _Metric extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(label, style: textTheme.labelSmall),
-          Text(value, key: ValueKey(keyName), style: textTheme.displaySmall),
+          if (count != null && show != null)
+            FitCountUp.one(
+              value: count!,
+              show: show!,
+              textKey: ValueKey(keyName),
+              style: textTheme.displaySmall,
+            )
+          else
+            Text(value, key: ValueKey(keyName), style: textTheme.displaySmall),
         ],
       ),
     );

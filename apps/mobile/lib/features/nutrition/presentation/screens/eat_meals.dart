@@ -32,14 +32,35 @@ class _Hero extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(
-              EatFormat.heroKcal(remaining.kcal).value,
-              key: const ValueKey('eat.hero.value'),
-              maxLines: 1,
-              style: textTheme.displayMedium?.copyWith(
-                color: over ? FitColors.oxide : FitColors.ink,
-              ),
-            ),
+            child: remaining.kcal.state == RemainingState.around
+                ? Text(
+                    EatFormat.heroKcal(remaining.kcal).value,
+                    key: const ValueKey('eat.hero.value'),
+                    maxLines: 1,
+                    style: textTheme.displayMedium?.copyWith(
+                      color: FitColors.ink,
+                    ),
+                  )
+                // Beta 6.9 (M1): what's left counts up; whole numbers on the
+                // way, the server's exact value at the end.
+                : FitCountUp(
+                    values: over
+                        ? <double>[-remaining.kcal.high, -remaining.kcal.low]
+                        : <double>[remaining.kcal.low, remaining.kcal.high],
+                    format: (v) {
+                      final end = over
+                          ? <double>[-remaining.kcal.high, -remaining.kcal.low]
+                          : <double>[remaining.kcal.low, remaining.kcal.high];
+                      double at(int i) =>
+                          v[i] == end[i] ? v[i] : v[i].roundToDouble();
+                      return EatFormat.kcal(at(0), at(1));
+                    },
+                    textKey: const ValueKey('eat.hero.value'),
+                    maxLines: 1,
+                    style: textTheme.displayMedium?.copyWith(
+                      color: over ? FitColors.oxide : FitColors.ink,
+                    ),
+                  ),
           ),
           Text(
             EatFormat.heroKcal(remaining.kcal).caption,

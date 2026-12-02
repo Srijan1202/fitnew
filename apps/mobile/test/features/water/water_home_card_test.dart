@@ -1,6 +1,7 @@
 import 'package:fitos/core/config/app_config.dart';
 import 'package:fitos/core/errors/failure.dart';
 import 'package:fitos/core/theme/app_theme.dart';
+import 'package:fitos/core/theme/motion.dart';
 import 'package:fitos/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:fitos/features/health/presentation/controllers/health_providers.dart';
 import 'package:fitos/features/water/presentation/water_home_card.dart';
@@ -57,6 +58,8 @@ void main() {
     await tester.tap(key('home.water.add'));
     await tester.tap(key('home.water.add'));
     await tester.pump();
+    // Beta 6.9: the amount counts up; still before the send (800 ms).
+    await tester.pump(FitMotion.emphasis);
     expect(text(tester, 'home.water.value'), '750 ml');
     expect(text(tester, 'home.water.line'), contains('not synced yet'));
     await afterTaps(tester);

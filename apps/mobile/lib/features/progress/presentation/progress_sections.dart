@@ -23,9 +23,11 @@ class _WeightSection extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               // §13.2: the trend is the headline; the raw reading is small below it.
-              Text(
-                '${ProgressScreen.kg(w.currentTrendKg!)} kg',
-                key: const ValueKey('progress.weight.trend'),
+              // Beta 6.9 (M1): the headline counts to the trend.
+              FitCountUp.one(
+                value: w.currentTrendKg!,
+                show: (v) => '${ProgressScreen.kg(v)} kg',
+                textKey: const ValueKey('progress.weight.trend'),
                 style: textTheme.displayMedium,
               ),
               Text(

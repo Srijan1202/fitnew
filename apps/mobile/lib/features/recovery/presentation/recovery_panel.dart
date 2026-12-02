@@ -12,6 +12,7 @@ import '../../running/presentation/controllers/running_providers.dart';
 import '../../workout/presentation/controllers/workout_providers.dart';
 import '../domain/recovery.dart';
 import 'recovery_providers.dart';
+import '../../../shared/widgets/fit_tween.dart';
 
 /// What a failed check-in says. Offline is said plainly: nothing was queued.
 String checkInFailureText(Failure f) => f is Offline
@@ -296,13 +297,18 @@ class ReadinessDetails extends StatelessWidget {
                   flex: 4,
                   child: ClipRRect(
                     borderRadius: BorderRadius.all(FitRadius.small),
-                    child: LinearProgressIndicator(
-                      key: ValueKey('recovery.component.${c.key.wire}.bar'),
-                      value: c.max == 0 ? 1 : (c.max - c.penalty) / c.max,
-                      minHeight: 6,
-                      // Pine when it took nothing off; amber when it did.
-                      color: c.penalty == 0 ? FitColors.pine : FitColors.amber,
-                      backgroundColor: FitColors.paper2,
+                    child: FitFill(
+                      value: (c.max == 0 ? 1 : (c.max - c.penalty) / c.max)
+                          .toDouble(),
+                      builder: (_, v) => LinearProgressIndicator(
+                        key: ValueKey('recovery.component.${c.key.wire}.bar'),
+                        value: v,
+                        minHeight: 6,
+                        // Pine when it took nothing off; amber when it did.
+                        color:
+                            c.penalty == 0 ? FitColors.pine : FitColors.amber,
+                        backgroundColor: FitColors.paper2,
+                      ),
                     ),
                   ),
                 ),

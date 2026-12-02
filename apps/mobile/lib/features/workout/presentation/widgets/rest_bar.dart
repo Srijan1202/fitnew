@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/tokens.dart';
 import '../controllers/rest_timer.dart';
 import '../../../../shared/widgets/fit_glass.dart';
+import '../../../../shared/widgets/fit_tween.dart';
 
 String formatClock(Duration d) {
   final m = d.inMinutes;
@@ -117,9 +118,13 @@ class SessionFooter extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text('SETS', style: textTheme.labelSmall),
-                      Text(
-                        planned > 0 ? '$done / $planned' : '$done',
-                        key: const ValueKey('session.sets'),
+                      // Beta 6.9 (M1): ticks up as a set is logged.
+                      FitCountUp.one(
+                        value: done.toDouble(),
+                        show: (v) => planned > 0
+                            ? '${v.round()} / $planned'
+                            : '${v.round()}',
+                        textKey: const ValueKey('session.sets'),
                         style: textTheme.titleLarge?.copyWith(
                           color: planned > 0 && done >= planned
                               ? FitColors.pine

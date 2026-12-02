@@ -6,6 +6,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
 import '../domain/water.dart';
 import 'water_providers.dart';
+import '../../../shared/widgets/fit_tween.dart';
 
 /// Beta 6.0 (F7, ADR-059): water on Home — the day's total against its
 /// target, one tap for a glass (250 ml) and one to take a glass off. Tapping
@@ -55,9 +56,11 @@ class WaterHomeCard extends ConsumerWidget {
                     children: [
                       Text('WATER', style: t.labelSmall),
                       const SizedBox(height: 2),
-                      Text(
-                        waterAmount(day.ml),
-                        key: const ValueKey('home.water.value'),
+                      // Beta 6.9 (M1): counts up to the day's amount.
+                      FitCountUp.one(
+                        value: day.ml.toDouble(),
+                        show: (v) => waterAmount(v.round()),
+                        textKey: const ValueKey('home.water.value'),
                         style: t.titleLarge,
                       ),
                       Text(
@@ -90,12 +93,15 @@ class WaterHomeCard extends ConsumerWidget {
             const SizedBox(height: FitSpacing.sm),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                key: const ValueKey('home.water.bar'),
-                value: day.share,
-                minHeight: 6,
-                color: FitColors.accent,
-                backgroundColor: FitColors.rule,
+              child: FitFill(
+                value: (day.share).toDouble(),
+                builder: (_, v) => LinearProgressIndicator(
+                  key: const ValueKey('home.water.bar'),
+                  value: v,
+                  minHeight: 6,
+                  color: FitColors.accent,
+                  backgroundColor: FitColors.rule,
+                ),
               ),
             ),
           ],

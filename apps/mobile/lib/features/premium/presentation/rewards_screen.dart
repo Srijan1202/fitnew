@@ -16,6 +16,7 @@ import 'premium_providers.dart';
 import 'premium_sheet.dart';
 import 'reward_art.dart';
 import 'rewards_providers.dart';
+import '../../../shared/widgets/fit_tween.dart';
 
 /// Beta 4.3 (owner 2026-10-29): every reward in one place — what it is, and
 /// when it unlocks. Beta 4.4 (owner): "Streak & rewards": the streak
@@ -632,11 +633,14 @@ class _RewardTile extends StatelessWidget {
                   ),
                   if (!earned && p != null) ...[
                     const SizedBox(height: FitSpacing.xs),
-                    LinearProgressIndicator(
-                      value: p.clamp(0.0, 1.0),
-                      minHeight: 4,
-                      color: FitColors.accent,
-                      backgroundColor: FitColors.rule,
+                    FitFill(
+                      value: (p.clamp(0.0, 1.0)).toDouble(),
+                      builder: (_, v) => LinearProgressIndicator(
+                        value: v,
+                        minHeight: 4,
+                        color: FitColors.accent,
+                        backgroundColor: FitColors.rule,
+                      ),
                     ),
                   ],
                 ],

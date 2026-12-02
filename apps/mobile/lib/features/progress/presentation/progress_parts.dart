@@ -181,11 +181,14 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClipRRect(
         borderRadius: BorderRadius.all(FitRadius.small),
-        child: LinearProgressIndicator(
-          value: share.clamp(0, 1),
-          minHeight: 6,
-          color: FitColors.pine,
-          backgroundColor: FitColors.paper2,
+        child: FitFill(
+          value: (share.clamp(0, 1)).toDouble(),
+          builder: (_, v) => LinearProgressIndicator(
+            value: v,
+            minHeight: 6,
+            color: FitColors.pine,
+            backgroundColor: FitColors.paper2,
+          ),
         ),
       );
 }

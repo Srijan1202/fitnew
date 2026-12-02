@@ -14,6 +14,7 @@ import '../domain/club_goals.dart';
 import '../domain/community.dart';
 import 'community_providers.dart';
 import 'feed_view.dart';
+import '../../../shared/widgets/fit_tween.dart';
 
 /// Beta 5.8 (ADR-057; owner 2026-11-08: "Friends / VIT leaderboard ... we
 /// have to make world level"): friends, clubs and the world board. Nobody
@@ -1226,12 +1227,15 @@ class ClubCard extends StatelessWidget {
               const SizedBox(height: FitSpacing.xs),
               ClipRRect(
                 borderRadius: BorderRadius.circular(2),
-                child: LinearProgressIndicator(
-                  key: ValueKey('community.club.${c.id}.bar'),
-                  value: now.progress,
-                  minHeight: 4,
-                  color: FitColors.accent,
-                  backgroundColor: FitColors.rule,
+                child: FitFill(
+                  value: (now.progress).toDouble(),
+                  builder: (_, v) => LinearProgressIndicator(
+                    key: ValueKey('community.club.${c.id}.bar'),
+                    value: v,
+                    minHeight: 4,
+                    color: FitColors.accent,
+                    backgroundColor: FitColors.rule,
+                  ),
                 ),
               ),
             ],

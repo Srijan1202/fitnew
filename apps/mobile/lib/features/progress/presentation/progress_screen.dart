@@ -31,6 +31,7 @@ import 'progress_providers.dart';
 import 'progress_sheets.dart';
 import 'trend_chart.dart';
 import 'weekly_report_entry.dart';
+import '../../../shared/widgets/fit_tween.dart';
 
 part 'progress_parts.dart';
 part 'progress_sections.dart';

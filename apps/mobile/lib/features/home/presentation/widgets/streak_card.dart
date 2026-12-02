@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/router.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../shared/widgets/fit_glass.dart';
+import '../../../../shared/widgets/fit_tween.dart';
 import '../../data/streak_api.dart';
 
 /// Beta 3.3 (ADR-018 amendment): the streak and the weekly goal ring, one
@@ -112,30 +113,35 @@ class _GoalRing extends StatelessWidget {
         child: SizedBox(
           width: 72,
           height: 72,
-          child: CustomPaint(
-            painter: _RingPainter(
-              fraction: math.min(1, done / planned),
-              track: FitColors.rule,
-              fill: done >= planned ? FitColors.pine : FitColors.accent,
-            ),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    '$done/$planned',
-                    key: const ValueKey('home.ring.count'),
-                    style: textTheme.titleSmall,
-                  ),
-                  Text(
-                    'this week',
-                    style: textTheme.labelSmall?.copyWith(
-                      color: FitColors.ink60,
-                      fontSize: 9,
-                      letterSpacing: 0,
+          // Beta 6.9 (M1, M2): the ring sweeps in and the count counts up.
+          child: FitFill(
+            value: math.min(1, done / planned).toDouble(),
+            builder: (context, f) => CustomPaint(
+              painter: _RingPainter(
+                fraction: f,
+                track: FitColors.rule,
+                fill: done >= planned ? FitColors.pine : FitColors.accent,
+              ),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    FitCountUp.one(
+                      value: done.toDouble(),
+                      show: (v) => '${v.round()}/$planned',
+                      textKey: const ValueKey('home.ring.count'),
+                      style: textTheme.titleSmall,
                     ),
-                  ),
-                ],
+                    Text(
+                      'this week',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: FitColors.ink60,
+                        fontSize: 9,
+                        letterSpacing: 0,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
