@@ -52,6 +52,21 @@ Colours are getters (`FitColors.accent`, …) read at build time. Never keep one
 | **Plural muscles** | "Quads are behind", "Not trained yet: Back, Quads and Calves." Group lists into one line rather than one line per item. |
 | **Tone** | Short, plain, second person, no blame. Say what to do next. |
 
+## Motion
+
+Added in beta 6.9. The owner chose subtle motion.
+
+| Rule | How |
+|---|---|
+| **One set of timings:** `quick` 150 ms (taps, ticks), `standard` 250 ms (switches, fades, pages), `emphasis` 400 ms (fills, count-ups). Arrive with `enter` (easeOutCubic), leave with `exit`. | `FitMotion`. Never a screen's own `Duration(...)`. |
+| **Small moves:** at most 8 px, no bounce past the end. | `FitMotion.shift` |
+| **Reduced motion:** with the phone's "Remove animations" on, everything appears without moving. | `FitMotion.of(context, …)` is zero |
+| **Nothing loops forever.** A shimmer stops after 8 s; a flicker plays a few times. | |
+| **Haptics** follow the phone's touch-feedback setting: light for a logged set, medium for a record or milestone, a tick for a switch. | `FitMotion.light()`, `.medium()`, `.tick()` |
+| **Confetti** is only for a record, a new badge or a streak milestone, once each. | |
+| **Numbers** that change count up, in fixed-width digits. | `FitCountUp` |
+| **Loading** shows grey shapes like the content, not a spinner. A button keeps its small spinner. | `FitSkeleton` |
+
 ## Icons
 
 A Shorebird patch can't add an icon the release didn't already use (the icon font is tree-shaken). In a patch, use only icons already in the release: `git grep -ho "Icons\.[a-z_]*" <release tag> -- apps/mobile/lib | sort -u`. Give one icon one meaning: the trophy is rewards and records; people are Community.
