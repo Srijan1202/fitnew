@@ -312,6 +312,47 @@ interface FactSets {
   readonly checkedIn: ReadonlySet<string>;
 }
 
+function factSets(facts: PlanFacts): FactSets {
+  const tz = facts.timeZone;
+  return {
+    completed: new Set(facts.completedDates),
+    started: new Set(facts.sessionStarts.map((d) => localDateOf(d, tz))),
+    meals: new Set(facts.foodLogs.map((f) => `${f.slot}|${f.localDate}`)),
+    proteinMet: new Set(facts.proteinMetDates),
+    weighed: new Set(facts.weighIns.map((w) => w.localDate)),
+    checkedIn: new Set(facts.checkIns.map((c) => c.localDate)),
+    active: new Set([
+      ...facts.completedDates,
+      ...facts.foodLogs.map((f) => f.localDate),
+      ...facts.weighIns.map((w) => w.localDate),
+      ...facts.checkIns.map((c) => c.localDate),
+    ]),
+  };
+}
+
+/** Beta 6.9 (M10): how far a kind is slowed by the back-off. */
+export type BackoffLevel = 'every-2-days' | 'weekly';
+
+/** At or above these many ignored in a row, a kind is slowed (the planner's own rule). */
+export const BACKOFF_EVERY_2_DAYS = 3;
+export const BACKOFF_WEEKLY = 6;
+
+/**
+ * Beta 6.9 (M10): the kinds the back-off is slowing right now, with how many
+ * went unanswered, so Settings can say so. Comeback never backs off.
+ */
+export function notifyBackoff(facts: PlanFacts): Partial<Record<NotifyKind, { level: BackoffLevel; ignored: number }>> {
+  const sets = factSets(facts);
+  const out: Partial<Record<NotifyKind, { level: BackoffLevel; ignored: number }>> = {};
+  for (const k of Object.keys(PRIORITY) as NotifyKind[]) {
+    if (k === 'comeback') continue;
+    const { count } = ignoredInARow(k, facts.history, sets);
+    if (count >= BACKOFF_WEEKLY) out[k] = { level: 'weekly', ignored: count };
+    else if (count >= BACKOFF_EVERY_2_DAYS) out[k] = { level: 'every-2-days', ignored: count };
+  }
+  return out;
+}
+
 /** Sends of a kind in a row, newest first, that were neither opened nor followed by the thing itself. */
 export function ignoredInARow(kind: NotifyKind, history: readonly NotifyHistoryItem[], sets: FactSets): { count: number; lastSent: string | null } {
   const sent = history
@@ -386,20 +427,7 @@ export function planNotifications(facts: PlanFacts): PlannedNotification[] {
   const habits = learnHabits(facts);
   const meals = learnMeals(facts);
 
-  const sets: FactSets = {
-    completed: new Set(facts.completedDates),
-    started: new Set(facts.sessionStarts.map((d) => localDateOf(d, tz))),
-    meals: new Set(facts.foodLogs.map((f) => `${f.slot}|${f.localDate}`)),
-    proteinMet: new Set(facts.proteinMetDates),
-    weighed: new Set(facts.weighIns.map((w) => w.localDate)),
-    checkedIn: new Set(facts.checkIns.map((c) => c.localDate)),
-    active: new Set([
-      ...facts.completedDates,
-      ...facts.foodLogs.map((f) => f.localDate),
-      ...facts.weighIns.map((w) => w.localDate),
-      ...facts.checkIns.map((c) => c.localDate),
-    ]),
-  };
+  const sets = factSets(facts);
   const lastWeighIn = [...sets.weighed].sort().at(-1) ?? null;
   const proteinGoal = facts.proteinTargetG === null ? null : Math.ceil(facts.proteinTargetG * PROTEIN_GAP_SHARE);
 
@@ -411,8 +439,8 @@ export function planNotifications(facts: PlanFacts): PlannedNotification[] {
     const b = backoff.get(kind)!;
     if (b.lastSent === null) return true;
     const gap = daysBetween(b.lastSent, date);
-    if (b.count >= 6) return gap >= 7;
-    if (b.count >= 3) return gap >= 2;
+    if (b.count >= BACKOFF_WEEKLY) return gap >= 7;
+    if (b.count >= BACKOFF_EVERY_2_DAYS) return gap >= 2;
     return true;
   };
 

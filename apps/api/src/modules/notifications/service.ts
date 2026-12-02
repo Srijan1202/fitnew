@@ -6,7 +6,7 @@
 import type { NotifyPlanRequest, NotifyPlanResponse, NotifySettings, NotifySettingsPatch, PlannedNotification } from '@fitos/contracts';
 import type { DinnerDish } from '@fitos/core/notify/dinner-dish';
 import { TEMPLATES, render } from '@fitos/core/notify/copy';
-import { chooseVariant, planNotifications, type NotifyHistoryItem, type PlanFacts, type ReadinessBand } from '@fitos/core/notify/planner';
+import { chooseVariant, notifyBackoff, planNotifications, type NotifyHistoryItem, type PlanFacts, type ReadinessBand } from '@fitos/core/notify/planner';
 import { isoWeekday } from '@fitos/core/notify/time';
 import { sessionsPerWeek } from '@fitos/core/training/schedule';
 import { DEFAULT_NOTIFY_SETTINGS, HORIZON_DAYS, NOTIFY_KINDS, PROTEIN_GAP_SHARE, type NotifyKind } from '@fitos/core/notify/types';
@@ -234,7 +234,8 @@ export class NotificationService {
         why: p.why,
       });
     }
-    return { generatedAt: now.toISOString(), timeZone: facts.timeZone, settings: facts.settings, items };
+    // Beta 6.9 (M10): which kinds the back-off is slowing, for Settings.
+    return { generatedAt: now.toISOString(), timeZone: facts.timeZone, settings: facts.settings, items, backoff: notifyBackoff(facts) };
   }
 
   /** The words a kind would use now, in the user's tone, with their data — nothing stored. */

@@ -67351,13 +67351,56 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "backoff": {
+                      "default": {},
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                          "workout-reminder",
+                          "missed-session",
+                          "protein-gap",
+                          "streak-at-risk",
+                          "weigh-in",
+                          "recovery-checkin",
+                          "weekly-recap",
+                          "comeback",
+                          "meal-breakfast",
+                          "meal-lunch",
+                          "meal-dinner"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "every-2-days",
+                              "weekly"
+                            ]
+                          },
+                          "ignored": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "level",
+                          "ignored"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
                     "generatedAt",
                     "timeZone",
                     "settings",
-                    "items"
+                    "items",
+                    "backoff"
                   ],
                   "additionalProperties": false
                 }

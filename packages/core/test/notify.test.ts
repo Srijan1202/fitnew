@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { BANNED, TEMPLATES, fits, nameFor, render } from '../src/notify/copy.js';
-import { chooseVariant, ignoredInARow, learnMeals, planNotifications, streakEnding, type NotifyHistoryItem, type PlanFacts } from '../src/notify/planner.js';
+import { chooseVariant, ignoredInARow, learnMeals, notifyBackoff, planNotifications, streakEnding, type NotifyHistoryItem, type PlanFacts } from '../src/notify/planner.js';
 import { formatClock, inWindow, instantAt, isoWeekday, minuteOfDay, parseClock, usualMinute } from '../src/notify/time.js';
 import { DAILY_CAP, DEFAULT_NOTIFY_SETTINGS, MIN_GAP_MINUTES, NOTIFY_KINDS, NOTIFY_TONES } from '../src/notify/types.js';
 import { addDays, localDateOf } from '../src/nutrition/log.js';
@@ -262,6 +262,20 @@ describe('notify/planner', () => {
     expect(days([{ ...sent(1, 'opened')[0]!, localDate: '2026-10-18' }, ...sent(6).slice(1)])).toHaveLength(7);
     const sets = { completed: new Set<string>(), started: new Set<string>(), meals: new Set<string>(), proteinMet: new Set<string>(), active: new Set(['2026-10-18']), weighed: new Set<string>(), checkedIn: new Set<string>() };
     expect(ignoredInARow('streak-at-risk', sent(6), sets).count).toBe(0);
+  });
+
+  it('beta 6.9 (M10): the back-off level per kind, so Settings can say so; comeback never', () => {
+    const sent = (kind: NotifyHistoryItem['kind'], n: number): NotifyHistoryItem[] =>
+      Array.from({ length: n }, (_, i) => {
+        const d = addDays('2026-10-18', -i);
+        return { kind, localDate: d, variant: 'v', at: ist(d, '21:00'), status: 'delivered' };
+      });
+    expect(notifyBackoff(facts())).toEqual({});
+    expect(notifyBackoff(facts({ history: sent('streak-at-risk', 2) }))).toEqual({});
+    expect(notifyBackoff(facts({ history: sent('streak-at-risk', 3) }))).toEqual({ 'streak-at-risk': { level: 'every-2-days', ignored: 3 } });
+    expect(notifyBackoff(facts({ history: [...sent('streak-at-risk', 7), ...sent('comeback', 7)] }))).toEqual({
+      'streak-at-risk': { level: 'weekly', ignored: 7 },
+    });
   });
 
   it('variety: never the same words for a kind within a week; the variant this user opens most wins', () => {

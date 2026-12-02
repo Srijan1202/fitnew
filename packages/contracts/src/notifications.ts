@@ -112,12 +112,23 @@ export const notifyPlanRequestSchema = z
   .strict();
 export type NotifyPlanRequest = z.infer<typeof notifyPlanRequestSchema>;
 
+/** Beta 6.9 (M10): a kind the back-off is slowing, and how many went unanswered in a row. */
+export const notifyBackoffSchema = z
+  .object({
+    level: z.enum(['every-2-days', 'weekly']),
+    ignored: z.number().int().min(0),
+  })
+  .strict();
+export type NotifyBackoff = z.infer<typeof notifyBackoffSchema>;
+
 export const notifyPlanResponseSchema = z
   .object({
     generatedAt: z.string().datetime({ offset: true }),
     timeZone: z.string(),
     settings: notifySettingsSchema,
     items: z.array(plannedNotificationSchema),
+    /** Beta 6.9 (M10): only the kinds being slowed; an older server sends none. */
+    backoff: z.partialRecord(notifyKindSchema, notifyBackoffSchema).default({}),
   })
   .strict();
 export type NotifyPlanResponse = z.infer<typeof notifyPlanResponseSchema>;

@@ -113,6 +113,8 @@ describeIfDb('/v1/notifications (real Postgres)', { timeout: 60_000 }, () => {
     const p = await plan(u);
     expect(p.timeZone).toBe('Asia/Kolkata');
     expect(p.items.length).toBeGreaterThan(0);
+    // Beta 6.9 (M10): a new user has nothing slowed.
+    expect(p.backoff).toEqual({});
     const byDay = new Map<string, number[]>();
     for (const i of p.items) {
       expect(TEMPLATES.some((t) => t.id === i.variant && t.kind === i.kind)).toBe(true);
