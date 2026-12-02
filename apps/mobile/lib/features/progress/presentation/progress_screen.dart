@@ -33,6 +33,7 @@ import 'progress_sheets.dart';
 import 'trend_chart.dart';
 import 'weekly_report_entry.dart';
 import '../../../shared/widgets/fit_tween.dart';
+import '../../../shared/widgets/fit_skeleton.dart';
 
 part 'progress_parts.dart';
 part 'progress_sections.dart';
@@ -376,13 +377,10 @@ class _ProgressHalf extends ConsumerWidget {
               ),
             ),
           if (async.isLoading && s == null)
-            Padding(
-              padding: const EdgeInsets.all(FitSpacing.screen),
-              child: LinearProgressIndicator(
-                key: const ValueKey('progress.loading'),
-                color: FitColors.ink,
-                backgroundColor: FitColors.paper2,
-              ),
+            // Beta 6.9 (M8): shapes like the sections while they load.
+            const FitSkeletonList(
+              key: ValueKey('progress.loading'),
+              count: 3,
             ),
           // Beta 6.9 (M5): the sections come in one by one.
           if (s != null)

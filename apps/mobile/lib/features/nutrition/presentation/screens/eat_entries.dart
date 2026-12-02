@@ -319,15 +319,18 @@ class _HeroSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Container(width: 80, height: 12, color: FitColors.paper2),
-        const SizedBox(height: FitSpacing.sm),
-        Container(width: 200, height: 48, color: FitColors.paper2),
-        const SizedBox(height: FitSpacing.sm),
-        Container(width: 160, height: 14, color: FitColors.paper2),
-      ],
+    // Beta 6.9 (M8): rounded shapes with a sweep.
+    return const FitShimmer(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          FitBone(width: 80, height: 12),
+          SizedBox(height: FitSpacing.sm),
+          FitBone(width: 200, height: 48),
+          SizedBox(height: FitSpacing.sm),
+          FitBone(width: 160, height: 14),
+        ],
+      ),
     );
   }
 }

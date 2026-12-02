@@ -12,6 +12,7 @@ import '../domain/community.dart';
 import 'community_providers.dart';
 import '../../../core/theme/motion.dart';
 import '../../../shared/widgets/fit_pop.dart';
+import '../../../shared/widgets/fit_skeleton.dart';
 
 /// Beta 6.3 (C1–C3, owner Q1, Q2): what friends shared, newest first, with a
 /// cheer on each; nudges received at the top; a card to start sharing while
@@ -102,7 +103,10 @@ class _FeedState extends ConsumerState<FeedView> {
     return RefreshIndicator(
       onRefresh: () async => _reload(),
       child: feed.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const FitSkeletonList(
+          key: ValueKey('feed.skeleton'),
+          count: 4,
+        ),
         error: (e, _) => ListView(
           padding: const EdgeInsets.all(FitSpacing.screen),
           children: [

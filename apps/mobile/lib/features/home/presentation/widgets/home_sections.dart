@@ -11,6 +11,7 @@ import '../../../progress/presentation/progress_mode.dart';
 import '../../../recovery/domain/recovery.dart';
 import '../../domain/home_context.dart';
 import '../controllers/home_providers.dart';
+import '../../../../shared/widgets/fit_skeleton.dart';
 
 part 'home_sections_health.dart';
 
@@ -233,10 +234,27 @@ class HomeSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      key: const ValueKey('home.skeleton'),
-      padding: const EdgeInsets.symmetric(horizontal: FitSpacing.screen),
-      child: Container(height: 160, color: FitColors.paper2),
+    // Beta 6.9 (M8): the next-move card's shape, with a sweep.
+    return const Padding(
+      key: ValueKey('home.skeleton'),
+      padding: EdgeInsets.symmetric(horizontal: FitSpacing.screen),
+      child: FitShimmer(
+        child: FitBlock(
+          padding: EdgeInsets.all(FitSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              FitBone(height: 12, width: 60),
+              SizedBox(height: FitSpacing.sm),
+              FitBone(height: 28, width: 140),
+              SizedBox(height: FitSpacing.sm),
+              FitBone(height: 14, width: 200),
+              SizedBox(height: FitSpacing.lg),
+              FitBone(height: 44, width: 150),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

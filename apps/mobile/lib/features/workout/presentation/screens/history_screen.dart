@@ -13,6 +13,7 @@ import '../controllers/workout_providers.dart';
 import 'session_summary_screen.dart';
 import '../../../../shared/widgets/fit_enter.dart';
 import '../../../../shared/widgets/fit_glass.dart';
+import '../../../../shared/widgets/fit_skeleton.dart';
 
 /// Completed (and abandoned) sessions, newest first, with more on scroll.
 class HistoryScreen extends ConsumerStatefulWidget {
@@ -59,7 +60,15 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       body: FitBackdrop(
         child: SafeArea(
           child: async.when(
-            loading: () => const SizedBox.shrink(),
+            // Beta 6.9 (M8): shapes like the sessions while they load.
+            loading: () => const FitSkeletonList(
+              key: ValueKey('history.skeleton'),
+              count: 5,
+              padding: EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: FitSpacing.sm,
+              ),
+            ),
             error: (e, _) => Padding(
               padding: const EdgeInsets.all(FitSpacing.screen),
               child: Column(

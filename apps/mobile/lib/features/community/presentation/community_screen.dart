@@ -16,6 +16,7 @@ import '../domain/community.dart';
 import 'community_providers.dart';
 import 'feed_view.dart';
 import '../../../shared/widgets/fit_tween.dart';
+import '../../../shared/widgets/fit_skeleton.dart';
 
 /// Beta 5.8 (ADR-057; owner 2026-11-08: "Friends / VIT leaderboard ... we
 /// have to make world level"): friends, clubs and the world board. Nobody
@@ -33,7 +34,11 @@ class CommunityScreen extends ConsumerWidget {
         child: SafeArea(
           bottom: false,
           child: me.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            // Beta 6.9 (M8): shapes like the content while it loads.
+            loading: () => const FitSkeletonList(
+              key: ValueKey('community.skeleton'),
+              count: 4,
+            ),
             error: (e, _) => _Problem(
               e is Forbidden && e.issue == 'feature-off'
                   ? 'Community is switched off for now.'
@@ -902,9 +907,10 @@ class BoardLoader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => board.when(
-        loading: () => const Padding(
-          padding: EdgeInsets.all(FitSpacing.lg),
-          child: Center(child: CircularProgressIndicator()),
+        loading: () => const FitSkeletonList(
+          key: ValueKey('board.skeleton'),
+          count: 4,
+          padding: EdgeInsets.symmetric(vertical: FitSpacing.sm),
         ),
         error: (e, _) => _Problem(
           e is Offline
@@ -1088,7 +1094,13 @@ class _ClubsView extends ConsumerWidget {
           ),
           const SizedBox(height: FitSpacing.lg),
           ...clubs.when(
-            loading: () => const [Center(child: CircularProgressIndicator())],
+            loading: () => const [
+              FitSkeletonList(
+                key: ValueKey('clubs.skeleton'),
+                count: 2,
+                padding: EdgeInsets.zero,
+              ),
+            ],
             error: (e, _) => [
               _Problem(
                 'Your clubs are unavailable right now.',

@@ -22,6 +22,7 @@ import '../widgets/log_controls.dart';
 import 'food_guide_screen.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 import '../../../../shared/widgets/fit_tween.dart';
+import '../../../../shared/widgets/fit_skeleton.dart';
 
 part 'eat_meals.dart';
 part 'eat_entries.dart';

@@ -16,6 +16,7 @@ import '../controllers/exercise_providers.dart';
 import '../widgets/filter_button.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 import '../../data/demo_approvals_api.dart';
+import '../../../../shared/widgets/fit_skeleton.dart';
 
 /// Exercise library and — in [pickMode] — the picker the programme editors
 /// open. Built for choosing quickly: a search field, three filter buttons
@@ -473,26 +474,25 @@ class _ListSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: const EdgeInsets.symmetric(vertical: FitSpacing.sm),
-      itemCount: 8,
-      separatorBuilder: (_, __) => Divider(color: FitColors.rule, height: 1),
-      itemBuilder: (_, i) => Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: FitSpacing.screen,
-          vertical: FitSpacing.md,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Container(
-              width: 140 + (i % 3) * 40.0,
-              height: 16,
-              color: FitColors.paper2,
-            ),
-            const SizedBox(height: FitSpacing.sm),
-            Container(width: 160, height: 12, color: FitColors.paper2),
-          ],
+    // Beta 6.9 (M8): rounded shapes with a sweep.
+    return FitShimmer(
+      child: ListView.separated(
+        padding: const EdgeInsets.symmetric(vertical: FitSpacing.sm),
+        itemCount: 8,
+        separatorBuilder: (_, __) => Divider(color: FitColors.rule, height: 1),
+        itemBuilder: (_, i) => Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: FitSpacing.screen,
+            vertical: FitSpacing.md,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              FitBone(width: 140 + (i % 3) * 40.0, height: 16),
+              const SizedBox(height: FitSpacing.sm),
+              const FitBone(width: 160, height: 12),
+            ],
+          ),
         ),
       ),
     );
