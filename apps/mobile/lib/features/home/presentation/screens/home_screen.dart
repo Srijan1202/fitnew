@@ -37,6 +37,8 @@ import '../../../water/presentation/water_home_card.dart';
 import '../../../premium/domain/streak_rewards.dart';
 import '../../../premium/presentation/rewards_providers.dart';
 import '../../../premium/presentation/streak_rewards_ui.dart';
+import '../../../../core/theme/motion.dart';
+import '../../../../shared/widgets/fit_confetti.dart';
 
 /// Phase 6.5 — Home, the TODAY surface. What to know and do right now, in
 /// this order: a compact header; "Your next move" (Phase 11: the server's
@@ -473,7 +475,11 @@ class _RewardsCelebrationState extends ConsumerState<_RewardsCelebration> {
       if (fresh.isEmpty) return;
       ref.invalidate(earnedRewardsProvider);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) celebrateRewards(context, fresh, fresh.last.days);
+        if (!mounted) return;
+        // Beta 6.9 (M7): a new badge or streak milestone gets confetti.
+        FitMotion.medium();
+        FitConfetti.burst(context, id: 'reward:${fresh.last.id}');
+        celebrateRewards(context, fresh, fresh.last.days);
       });
     });
     return const SizedBox.shrink();

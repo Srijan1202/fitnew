@@ -11,6 +11,9 @@ import '../../../../shared/widgets/fit_action_row.dart';
 import '../../../../shared/widgets/fit_glass.dart';
 import 'plate_sheet.dart';
 import '../../../exercise/data/demo_approvals_api.dart';
+import '../../../../core/theme/motion.dart';
+import '../../../../shared/widgets/fit_pop.dart';
+import '../../../../shared/widgets/fit_confetti.dart';
 
 /// One exercise in the session in progress. Collapsed: number, name,
 /// "done / planned sets". Expanded: every set as a row — logged sets in
@@ -512,25 +515,43 @@ class SessionExerciseCard extends StatelessWidget {
             label: logged == null
                 ? 'Log set ${row.setIndex}'
                 : 'Set ${row.setIndex} logged',
-            child: Container(
-              width: 44,
-              height: 44,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: logged == null ? FitColors.ink : FitColors.pine,
-              ),
-              child: Icon(
-                logged == null
-                    ? Icons.check
-                    : prSetIds.contains(logged.clientSetId)
-                        ? Icons.star
-                        : Icons.done_all,
-                key: ValueKey(
-                  '$rowKey.${logged != null && prSetIds.contains(logged.clientSetId) ? 'star' : 'icon'}',
+            // Beta 6.9 (M6, M7): a logged set pops with a light haptic; a
+            // record with a medium one and confetti, once per set.
+            child: FitPop(
+              token: logged == null
+                  ? null
+                  : prSetIds.contains(logged.clientSetId)
+                      ? 'star:${logged.clientSetId}'
+                      : 'set:${logged.clientSetId}',
+              onPop: (t) {
+                final id = '$t';
+                if (id.startsWith('star:')) {
+                  FitMotion.medium();
+                  FitConfetti.burst(context, id: 'pr:${id.substring(5)}');
+                } else {
+                  FitMotion.light();
+                }
+              },
+              child: Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: logged == null ? FitColors.ink : FitColors.pine,
                 ),
-                size: 20,
-                color: FitColors.paper,
+                child: Icon(
+                  logged == null
+                      ? Icons.check
+                      : prSetIds.contains(logged.clientSetId)
+                          ? Icons.star
+                          : Icons.done_all,
+                  key: ValueKey(
+                    '$rowKey.${logged != null && prSetIds.contains(logged.clientSetId) ? 'star' : 'icon'}',
+                  ),
+                  size: 20,
+                  color: FitColors.paper,
+                ),
               ),
             ),
           ),

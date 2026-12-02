@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/router.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../shared/widgets/fit_glass.dart';
+import '../../../../shared/widgets/fit_pop.dart';
 import '../../../../shared/widgets/fit_tween.dart';
 import '../../data/streak_api.dart';
 
@@ -57,10 +58,15 @@ class StreakCard extends StatelessWidget {
         padding: const EdgeInsets.all(FitSpacing.md),
         child: Row(
           children: <Widget>[
-            Icon(
-              Icons.local_fire_department,
-              size: 32,
-              color: streak.current == 0 ? FitColors.ink35 : FitColors.amber,
+            // Beta 6.9 (M6): the flame pops when the streak grows.
+            FitPop(
+              token: streak.current > 0 ? streak.current : null,
+              scale: 1.2,
+              child: Icon(
+                Icons.local_fire_department,
+                size: 32,
+                color: streak.current == 0 ? FitColors.ink35 : FitColors.amber,
+              ),
             ),
             const SizedBox(width: FitSpacing.sm),
             Expanded(

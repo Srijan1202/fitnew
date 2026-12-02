@@ -6,6 +6,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/routing/router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../shared/widgets/fit_glass.dart';
+import '../../../shared/widgets/fit_enter.dart';
 import '../../../shared/widgets/fit_index_fade.dart';
 import '../../../shared/widgets/fit_mode_switch.dart';
 import '../../premium/presentation/profile_avatar.dart';
@@ -728,63 +729,78 @@ class _Step extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final first = row.rank == 1;
     final colour = medal(row.rank);
-    return Padding(
-      key: ValueKey('community.podium.${row.handle}'),
-      padding: const EdgeInsets.symmetric(horizontal: FitSpacing.xs),
-      child: Column(
-        children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: colour, width: 2),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(2),
-              child: ProfileAvatar(
-                avatarId: row.avatarId,
-                name: row.handle,
-                premium: false,
-                size: first ? 56 : 44,
+    // Beta 6.9 (M6): third, then second, then first come up, and each step
+    // rises from the floor.
+    return FitEnter(
+      group: 'podium',
+      order: 3 - row.rank.clamp(1, 3),
+      child: Padding(
+        key: ValueKey('community.podium.${row.handle}'),
+        padding: const EdgeInsets.symmetric(horizontal: FitSpacing.xs),
+        child: Column(
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: colour, width: 2),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: ProfileAvatar(
+                  avatarId: row.avatarId,
+                  name: row.handle,
+                  premium: false,
+                  size: first ? 56 : 44,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: FitSpacing.xs),
-          Text(
-            '@${row.handle}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: t.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          Text(
-            boardValue(row, metric),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: t.bodySmall?.copyWith(color: FitColors.ink60),
-          ),
-          const SizedBox(height: FitSpacing.xs),
-          Container(
-            height: switch (row.rank) {
-              1 => 56.0,
-              2 => 40.0,
-              _ => 28.0,
-            },
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: colour.withValues(alpha: 0.18),
-              border: Border(top: BorderSide(color: colour, width: 2)),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(8),
+            const SizedBox(height: FitSpacing.xs),
+            Text(
+              '@${row.handle}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: t.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            Text(
+              boardValue(row, metric),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: t.bodySmall?.copyWith(color: FitColors.ink60),
+            ),
+            const SizedBox(height: FitSpacing.xs),
+            FitFill(
+              value: 1,
+              builder: (context, rise) => ClipRect(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  heightFactor: rise,
+                  child: Container(
+                    height: switch (row.rank) {
+                      1 => 56.0,
+                      2 => 40.0,
+                      _ => 28.0,
+                    },
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: colour.withValues(alpha: 0.18),
+                      border: Border(top: BorderSide(color: colour, width: 2)),
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(8),
+                      ),
+                    ),
+                    child: Text(
+                      ordinal(row.rank),
+                      style: t.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colour,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
-            child: Text(
-              ordinal(row.rank),
-              style: t.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: colour,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

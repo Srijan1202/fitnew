@@ -10,6 +10,8 @@ import '../../../shared/widgets/fit_glass.dart';
 import '../../premium/presentation/profile_avatar.dart';
 import '../domain/community.dart';
 import 'community_providers.dart';
+import '../../../core/theme/motion.dart';
+import '../../../shared/widgets/fit_pop.dart';
 
 /// Beta 6.3 (C1–C3, owner Q1, Q2): what friends shared, newest first, with a
 /// cheer on each; nudges received at the top; a card to start sharing while
@@ -434,10 +436,18 @@ class _PostTile extends StatelessWidget {
                       foregroundColor:
                           p.cheered ? FitColors.accent : FitColors.ink60,
                     ),
-                    icon: Icon(
-                      p.cheered ? Icons.favorite : Icons.favorite_border,
-                      color: p.cheered ? FitColors.accent : FitColors.ink60,
-                      semanticLabel: p.cheered ? 'Cheered' : 'Cheer',
+                    // Beta 6.9 (M6): a cheer pops and sends out small hearts.
+                    icon: FitPop(
+                      token: p.cheered ? 'cheer:${p.id}' : null,
+                      scale: 1.25,
+                      burst: Icons.favorite,
+                      burstColor: FitColors.accent,
+                      onPop: (_) => FitMotion.light(),
+                      child: Icon(
+                        p.cheered ? Icons.favorite : Icons.favorite_border,
+                        color: p.cheered ? FitColors.accent : FitColors.ink60,
+                        semanticLabel: p.cheered ? 'Cheered' : 'Cheer',
+                      ),
                     ),
                     label: Text(p.kudos > 0 ? '${p.kudos}' : ''),
                   )
