@@ -66,7 +66,10 @@ class _ExplainSimplyState extends ConsumerState<ExplainSimply> {
         key: const ValueKey('today.why.simple'),
         margin: const EdgeInsets.only(top: FitSpacing.md),
         padding: const EdgeInsets.all(FitSpacing.md),
-        decoration: BoxDecoration(border: Border.all(color: FitColors.rule)),
+        // Beta 6.9 (M9): a rounded block on glass, the outline only on flat.
+        decoration: fitGlass
+            ? FitBlock.decoration(radius: FitRadius.medium)
+            : BoxDecoration(border: Border.all(color: FitColors.rule)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[

@@ -129,7 +129,7 @@ class SegmentBar<T> extends StatelessWidget {
     if (!fitGlass) return bar;
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: FitBlock.decoration(radius: const Radius.circular(18)),
+      decoration: FitBlock.decoration(radius: FitRadius.medium),
       child: bar,
     );
   }

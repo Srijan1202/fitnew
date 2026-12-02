@@ -154,7 +154,7 @@ class _DayPicker extends StatelessWidget {
                           : Colors.transparent),
                   border: fitGlass ? null : Border.all(color: FitColors.ink),
                   borderRadius: BorderRadius.all(
-                    fitGlass ? const Radius.circular(12) : FitRadius.small,
+                    FitRadius.small,
                   ),
                 ),
                 child: Text(

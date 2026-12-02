@@ -92,27 +92,54 @@ class FitBlock extends StatelessWidget {
     const shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.all(FitRadius.block),
     );
+    Widget block(ValueChanged<bool>? onHighlight) => DecoratedBox(
+          decoration: decoration(glow: glow),
+          child: Material(
+            type: MaterialType.transparency,
+            shape: shape,
+            clipBehavior: Clip.antiAlias,
+            child: _BlockScope(
+              child: onTap == null
+                  ? Padding(padding: padding, child: child)
+                  : InkWell(
+                      onTap: onTap,
+                      onHighlightChanged: onHighlight,
+                      customBorder: shape,
+                      child: Padding(padding: padding, child: child),
+                    ),
+            ),
+          ),
+        );
     return Padding(
       padding: margin,
-      child: DecoratedBox(
-        decoration: decoration(glow: glow),
-        child: Material(
-          type: MaterialType.transparency,
-          shape: shape,
-          clipBehavior: Clip.antiAlias,
-          child: _BlockScope(
-            child: onTap == null
-                ? Padding(padding: padding, child: child)
-                : InkWell(
-                    onTap: onTap,
-                    customBorder: shape,
-                    child: Padding(padding: padding, child: child),
-                  ),
-          ),
-        ),
-      ),
+      // Beta 6.9 (M9): a block you can tap presses in slightly.
+      child: onTap == null ? block(null) : _Pressable(builder: block),
     );
   }
+}
+
+/// Beta 6.9 (M9): scales its block to 0.98 while a finger is on it.
+class _Pressable extends StatefulWidget {
+  const _Pressable({required this.builder});
+
+  final Widget Function(ValueChanged<bool> onHighlight) builder;
+
+  @override
+  State<_Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<_Pressable> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) => AnimatedScale(
+        scale: _down ? 0.98 : 1,
+        duration: FitMotion.of(context, FitMotion.quick),
+        curve: FitMotion.enter,
+        child: widget.builder((down) {
+          if (mounted && down != _down) setState(() => _down = down);
+        }),
+      );
 }
 
 /// Marks content as inside a block, so a grid there uses inner tiles.
