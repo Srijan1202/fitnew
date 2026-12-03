@@ -9,6 +9,22 @@
 | Q3 | Haptics **follow the phone**, with no FITOS switch. |
 | Q4 | **Subtle.** |
 
+**Built (2026-12-03), on phase-19, one commit per step:**
+
+| Step | Commit |
+|---|---|
+| FitMotion + Motion rules | 1d1826d |
+| M3 + M4 switch fade, page transitions | c42694b |
+| M1 + M2 count-ups and fills | ba24991 |
+| M5 staggered entrance | 1c70a4f |
+| M6 + M7 pops, haptics, confetti | c860cb6 |
+| M8 loading shapes | 1e9e495 |
+| M9 press-in, calmer boxes | 496c7c1 |
+| M10 server (core, contract, API; no migration) | 933bdfb |
+| M10 app row | e0949d2 |
+
+Release: Patch 2 on 1.0.0-beta.6.7+40, plus an API deploy for M10. Both wait for the owner's go.
+
 **Asked by the owner (2026-12-02):** "6.9 animations all", meaning all ten suggestions made after the 6.8 walk-through.
 
 **Where the app is today:** almost no motion.
