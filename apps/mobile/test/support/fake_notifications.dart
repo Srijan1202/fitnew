@@ -49,6 +49,9 @@ class FakeNotificationsApi implements NotificationsApi {
 
   NotifySettings settings_;
   List<PlannedNotification> nextItems = [];
+
+  /// Beta 6.9 (M10): the kinds the next plan says are slowed.
+  Map<String, NotifyBackoff> nextBackoff = {};
   Failure? planFailure;
   Failure? updateFailure;
   final planCalls = <List<NotifyEvent>>[];
@@ -88,6 +91,7 @@ class FakeNotificationsApi implements NotificationsApi {
         timeZone: 'Asia/Kolkata',
         settings: settings_,
         items: settings_.enabled ? [...nextItems] : const [],
+        backoff: {...nextBackoff},
       ),
     );
   }

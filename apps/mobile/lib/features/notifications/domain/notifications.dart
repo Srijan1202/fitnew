@@ -235,12 +235,31 @@ class PlannedNotification {
       };
 }
 
+/// Beta 6.9 (M10): a kind the back-off is slowing, and how many of it went
+/// unanswered in a row.
+class NotifyBackoff {
+  const NotifyBackoff({required this.weekly, required this.ignored});
+
+  factory NotifyBackoff.fromJson(Map<String, dynamic> json) => NotifyBackoff(
+        weekly: json['level'] == 'weekly',
+        ignored: json['ignored'] as int,
+      );
+
+  /// Once a week; otherwise every other day.
+  final bool weekly;
+  final int ignored;
+
+  Map<String, dynamic> toJson() =>
+      {'level': weekly ? 'weekly' : 'every-2-days', 'ignored': ignored};
+}
+
 class NotifyPlan {
   const NotifyPlan({
     required this.generatedAt,
     required this.timeZone,
     required this.settings,
     required this.items,
+    this.backoff = const <String, NotifyBackoff>{},
   });
 
   factory NotifyPlan.fromJson(Map<String, dynamic> json) => NotifyPlan(
@@ -252,6 +271,13 @@ class NotifyPlan {
           for (final i in json['items'] as List<dynamic>)
             PlannedNotification.fromJson(i as Map<String, dynamic>),
         ],
+        // An older server sends none.
+        backoff: {
+          for (final e in ((json['backoff'] as Map<String, dynamic>?) ??
+                  const <String, dynamic>{})
+              .entries)
+            e.key: NotifyBackoff.fromJson(e.value as Map<String, dynamic>),
+        },
       );
 
   final DateTime generatedAt;
@@ -259,11 +285,15 @@ class NotifyPlan {
   final NotifySettings settings;
   final List<PlannedNotification> items;
 
+  /// Beta 6.9 (M10): by kind wire; only the kinds being slowed.
+  final Map<String, NotifyBackoff> backoff;
+
   Map<String, dynamic> toJson() => {
         'generatedAt': generatedAt.toUtc().toIso8601String(),
         'timeZone': timeZone,
         'settings': settings.toJson(),
         'items': [for (final i in items) i.toJson()],
+        'backoff': {for (final e in backoff.entries) e.key: e.value.toJson()},
       };
 }
 

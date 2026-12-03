@@ -2999,6 +2999,11 @@ void main() {
         timeZone: 'Asia/Kolkata',
         settings: defaultNotifySettings(),
         items: [item],
+        // Beta 6.9 (M10).
+        backoff: const {
+          'protein-gap': NotifyBackoff(weekly: true, ignored: 6),
+          'weigh-in': NotifyBackoff(weekly: false, ignored: 3),
+        },
       );
       expect(plan.toJson().keys.toSet(), keysOf(response));
       final itemSchema =

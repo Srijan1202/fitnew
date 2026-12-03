@@ -249,6 +249,7 @@ class _NotificationSettingsScreenState
                                   if (u.kind == k.wire) u,
                               ].firstOrNull,
                               when: _when,
+                              backoff: notify.plan?.backoff[k.wire],
                               onChanged: _saving
                                   ? null
                                   : (v) => _update(
@@ -403,9 +404,13 @@ class _KindRow extends StatelessWidget {
     required this.next,
     required this.when,
     required this.onChanged,
+    this.backoff,
   });
 
   final NotifyKind kind;
+
+  /// Beta 6.9 (M10): set when the back-off is slowing this kind.
+  final NotifyBackoff? backoff;
   final bool on;
   final PlannedNotification? next;
   final String Function(DateTime) when;
@@ -428,6 +433,32 @@ class _KindRow extends StatelessWidget {
               'Next: ${when(n.at)}',
               key: ValueKey('notify.next.${kind.wire}'),
               style: textTheme.bodySmall?.copyWith(color: FitColors.pine),
+            ),
+          // Beta 6.9 (M10): say when FITOS is sending this less, and why.
+          if (on && backoff != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1, right: 6),
+                    child: Icon(
+                      Icons.error_outline,
+                      size: 14,
+                      color: FitColors.amber,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      backoffLine(backoff!),
+                      key: ValueKey('notify.backoff.${kind.wire}'),
+                      style:
+                          textTheme.bodySmall?.copyWith(color: FitColors.ink60),
+                    ),
+                  ),
+                ],
+              ),
             ),
         ],
       ),
@@ -472,3 +503,9 @@ class _ClockRow extends StatelessWidget {
     );
   }
 }
+
+/// Beta 6.9 (M10): why a kind comes less often, and how to bring it back.
+String backoffLine(NotifyBackoff b) =>
+    '${b.weekly ? 'Slowed to once a week' : 'Slowed to every other day'}: '
+    'the last ${b.ignored} went unanswered. Opening one, or doing what it '
+    'asks, brings it back.';

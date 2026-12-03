@@ -95,6 +95,26 @@ void main() {
   }
 
   testWidgets(
+      'beta 6.9 (M10): a slowed reminder says so, with how to bring it back',
+      (tester) async {
+    api.nextBackoff = {
+      'workout-reminder': const NotifyBackoff(weekly: true, ignored: 6),
+      'protein-gap': const NotifyBackoff(weekly: false, ignored: 3),
+    };
+    await open(tester);
+    expect(
+      tester.widget<Text>(key('notify.backoff.workout-reminder')).data,
+      'Slowed to once a week: the last 6 went unanswered. Opening one, or '
+      'doing what it asks, brings it back.',
+    );
+    expect(
+      tester.widget<Text>(key('notify.backoff.protein-gap')).data,
+      startsWith('Slowed to every other day: the last 3'),
+    );
+    expect(key('notify.backoff.streak-at-risk'), findsNothing);
+  });
+
+  testWidgets(
       'shows every kind with its own switch (§21 defaults), the tone, quiet hours and what is next, with why',
       (tester) async {
     await open(tester);
