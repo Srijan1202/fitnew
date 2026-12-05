@@ -23,7 +23,12 @@
 | M10 server (core, contract, API; no migration) | 933bdfb |
 | M10 app row | e0949d2 |
 
-Release: Patch 2 on 1.0.0-beta.6.7+40, plus an API deploy for M10. Both wait for the owner's go.
+**Released (2026-12-03)** on the owner's go:
+- API cfa619c on api.tryfitos.me (no migration; snapshot fitos-beta-pre-cfa619c-20261203-2337).
+- Shorebird Patch 2 on 1.0.0-beta.6.7+40, from cfa619c, on the stable track.
+- Website post "Beta 6.9 — Motion" (fitos-website 83b0736), with no announcement.
+
+Still to do: the S24 check. main isn't merged yet.
 
 **Asked by the owner (2026-12-02):** "6.9 animations all", meaning all ten suggestions made after the 6.8 walk-through.
 
