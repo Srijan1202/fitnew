@@ -1,6 +1,6 @@
 # Beta 6.9 plan — Motion and polish
 
-**Status:** GO (2026-12-02). The owner took every recommendation:
+**Status:** RELEASED (2026-12-03). GO came on 2026-12-02, when the owner took every recommendation:
 
 | # | Answer |
 |---|---|
